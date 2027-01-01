@@ -276,7 +276,7 @@ The taxonomy and skills are grounded in primary papers, standards, official docu
 | [`research/FAILURE_TO_SKILL_MAPPING.md`](research/FAILURE_TO_SKILL_MAPPING.md) | Which skills own which failure IDs |
 | [`research/SOURCE_TO_SKILL_MATRIX.md`](research/SOURCE_TO_SKILL_MATRIX.md) | Source → failure → skill → evaluation fixture traceability and coverage gaps |
 | [`research/COURSE_AND_LECTURE_FINDINGS.md`](research/COURSE_AND_LECTURE_FINDINGS.md) | 8 course/lecture observations with URLs, dates, timestamps where available, and failure mappings |
-| [`research/EXISTING_SKILLS_COMPARISON.md`](research/EXISTING_SKILLS_COMPARISON.md) | Inspection of seven external skill repositories, comparison dimensions, and gaps addressed |
+| [`research/EXISTING_SKILLS_COMPARISON.md`](research/EXISTING_SKILLS_COMPARISON.md) | Inspection of seven external repositories, comparison dimensions, and gaps addressed |
 | [`research/REQUIREMENTS_TRACEABILITY.md`](research/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-artifact-to-evidence matrix for this project |
 
 **What the evidence supports and what it does not.** The cited papers and studies document that the failure classes occur (for example API misuse and hallucination in developer-reported pairing problems, security and defect classes in generated code, build smells and persistence of quality issues in agent-authored PRs). They do not establish that every model exhibits every pattern at a given rate. Preprints are labelled as preprints. `engineering_control` in the taxonomy marks controls proposed by this project rather than taken from an external source. No text from other skill collections, courses, or papers is copied; procedures are original and sources are cited.
