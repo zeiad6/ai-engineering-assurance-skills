@@ -71,6 +71,14 @@ sources:
     title: "GitHub Copilot custom instructions"
     url: "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
     type: vendor-doc
+  copilot_prompt_engineering:
+    title: "GitHub Copilot prompt engineering"
+    url: "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+    type: vendor-doc
+  codeql_docs:
+    title: "GitHub CodeQL code scanning"
+    url: "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning"
+    type: vendor-doc
   engineering_control:
     title: "Independently proposed engineering control (this project)"
     url: "research/FAILURE_TAXONOMY.md"

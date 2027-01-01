@@ -70,5 +70,5 @@ Star counts and push dates are point-in-time API values, not quality claims.
   analysis only; no passages were copied.
 - External sources are cited by key and URL; tables quote short factual metadata (titles, dates) and
   paraphrase findings.
-- NotebookLM source ingestion was blocked by interactive Google OAuth; see `docs/INSTALLATION.md`
+- NotebookLM source ingestion was blocked by interactive Google OAuth; see `docs/NOTEBOOKLM.md`
   for status. No NotebookLM-generated text is used as evidence.
