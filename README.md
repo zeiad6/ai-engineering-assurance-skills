@@ -336,7 +336,7 @@ CI runs these in `.github/workflows/validate-skills.yml`, `.github/workflows/sec
 | Implemented | 15 skills, 71-pattern taxonomy, source ledger, course findings, skill comparison, source-to-skill matrix, evaluation harness with 8 fixtures, deterministic validators, CI workflows, original SVG visual assets, documentation set |
 | Under evaluation | Baseline vs skill results from one model family, one run per condition (see [Evaluation](#evaluation)) |
 | Planned | Seeded fixtures for the remaining taxonomy patterns (currently 11 of 71 IDs covered), multi-model and repeated-run evaluation, trigger tests in additional clients |
-| Blocked | NotebookLM authenticated connectivity (interactive Google OAuth required); CI runs pending first push; additional model families unavailable in this environment |
+| Blocked | NotebookLM authenticated connectivity (interactive Google OAuth required); additional model families unavailable in this environment |
 
 Nothing on this page claims functionality that is not in the repository. "Verified" always refers to a command run and its observed output; see [`evals/reports/SUMMARY.md`](evals/reports/SUMMARY.md) and [`CHANGELOG.md`](CHANGELOG.md).
 
