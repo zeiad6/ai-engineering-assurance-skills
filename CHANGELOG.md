@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions use
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Set the copyright holder in `LICENSE` and new `NOTICE` to Zeidex (`zeiad6`), added author
+  metadata to all 15 skills, added `.github/CODEOWNERS`, and documented contribution licensing
+  and DCO sign-off in `CONTRIBUTING.md`.
+
 ## [1.0.0] — 2027-01-01
 
 ### Added

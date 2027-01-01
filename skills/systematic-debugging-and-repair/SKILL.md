@@ -8,6 +8,7 @@ description: >-
   exception handlers, or symptom masks.
 license: MIT
 metadata:
+  author: "Zeidex (zeiad6)"
   version: "1.0.0"
   category: debugging
 ---

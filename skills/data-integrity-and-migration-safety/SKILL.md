@@ -8,6 +8,7 @@ description: >-
   conditions or lost updates may occur; or before any destructive or irreversible data operation.
 license: MIT
 metadata:
+  author: "Zeidex (zeiad6)"
   version: "1.0.0"
   category: data-integrity
 ---

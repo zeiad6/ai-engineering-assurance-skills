@@ -1,0 +1,18 @@
+AI Engineering Assurance Skills
+Copyright (c) 2027 Zeidex (zeiad6)
+https://github.com/zeiad6/ai-engineering-assurance-skills
+
+Except where otherwise noted, the original content in this repository — the skills,
+research documentation, failure taxonomy, evaluation harness, scripts, diagrams, and
+project documentation — is licensed under the MIT License. See LICENSE for the full
+license text.
+
+Third-party sources listed in research/source-registry.yaml and cited throughout the
+repository are referenced for evidence and attribution only. Their text, figures,
+trademarks, and other rights remain with their respective authors and organizations;
+this project does not relicense them. No third-party course transcripts, books, or
+skill files are reproduced.
+
+Evaluation fixtures are synthetic and include intentionally flawed code and
+configuration for testing. They are not derived from any confidential or proprietary
+codebase and must not be deployed.

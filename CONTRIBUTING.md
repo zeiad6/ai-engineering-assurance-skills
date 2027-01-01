@@ -45,9 +45,21 @@ When editing a skill's behaviour:
    `FAILURE_TO_SKILL_MAPPING.md`; commit the generated files.
 3. If it maps to a new skill, add the skill directory and update the orchestrator routing table.
 
+## Copyright and licensing of contributions
+
+- The project is © 2027 Zeidex (`zeiad6`) and licensed under MIT; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- By submitting a contribution you confirm that you wrote it or otherwise have the right to
+  submit it, and you license it under the MIT License.
+- You retain copyright in your own contributions. You grant the project owner a perpetual,
+  worldwide, royalty-free license to use, modify, and distribute those contributions as part of
+  this project under the MIT License.
+- Do not contribute third-party code, skill text, course transcripts, images, or other material
+  unless its license permits it and the source and license are recorded.
+- Sign off your commits with `git commit -s` (Developer Certificate of Origin 1.1,
+  <https://developercertificate.org/>) to certify your right to submit the work.
+
 ## Pull requests
 
 - Keep PRs scoped to one skill/topic.
 - State what you ran and observed (exact commands and outputs).
 - Do not include secrets, private screenshots, or third-party content without a compatible license.
-- By contributing you agree your contributions are licensed under MIT.

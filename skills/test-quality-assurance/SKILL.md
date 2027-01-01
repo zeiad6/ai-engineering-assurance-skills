@@ -8,6 +8,7 @@ description: >-
   flaky, skipped, or only test the happy path.
 license: MIT
 metadata:
+  author: "Zeidex (zeiad6)"
   version: "1.0.0"
   category: testing
 ---
