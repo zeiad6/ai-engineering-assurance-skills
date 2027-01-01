@@ -55,13 +55,25 @@ synced folder).
 ## Alternative server inspected
 
 `moodRobotics/notebooklm-mcp-server` (<https://github.com/moodRobotics/notebooklm-mcp-server>, MIT)
-was also inspected on 2027-01-01 as an alternative MCP server. It is a TypeScript/npm package
-(`notebooklm-mcp-server`) whose authentication step, `npx notebooklm-mcp-server auth`, opens an
-interactive Chromium window for Google sign-in and saves session cookies to
-`~/.notebooklm-mcp/auth.json`. It therefore hits the same interactive-authentication blocker in this
-environment and was not installed or configured. Its README also notes that Google renamed the
-product to Gemini Notebook in July 2026; the installed `notebooklm-mcp-cli` and the repository name
-keep the NotebookLM naming.
+was also inspected on 2027-01-01. It is a TypeScript/npm package, `notebooklm-mcp-server`
+**4.0.2** (Node.js `>=18`). A temporary install under `/tmp/opencode/nlm-mood` (not a global
+install) verified:
+
+- `notebooklm-mcp-server --help` lists `server` (default) and `auth` commands.
+- A stdio MCP `initialize` request returned protocol `2025-06-18` and server info
+  `notebooklm-mcp-server` version `4.0.2`.
+- A subsequent `tools/list` returned **47 tools** covering notebooks, sources, query/chat,
+  research, studio artifacts, notes, sharing, and auth refresh.
+- Startup printed: `Warning: No session data found. Please run 'notebooklm-mcp-server auth' to log in.`
+
+Authentication uses a headed Chromium window (`npx notebooklm-mcp-server auth`) that saves session
+cookies to `~/.notebooklm-mcp/auth.json`. In this environment `notebooklm-mcp-auth` cannot launch
+because there is no XServer for a headed browser, and unattended Google sign-in is not possible.
+The project README also warns that accounts enforcing Device Bound Session Credentials (DBSC) may
+reject exported cookies. The server therefore hits the same authentication blocker and was not
+added to the active OpenCode MCP configuration. The README notes that Google renamed NotebookLM to
+Gemini Notebook in July 2026; the installed `notebooklm-mcp-cli` and this repository keep the
+NotebookLM naming.
 
 ## Optional research workflow once authenticated
 

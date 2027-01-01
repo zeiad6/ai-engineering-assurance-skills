@@ -266,7 +266,7 @@ python3 evals/scripts/summarize.py --run evals/results/<run>
 
 ## Research and evidence
 
-The taxonomy and skills are grounded in primary papers, standards, official documentation, courses and lectures, and direct inspection of existing skill repositories. All 18 registered sources were verified by API or HTTP fetch on 2027-01-01; no statistics are reported unless the cited source states them.
+The taxonomy and skills are grounded in primary papers, standards, official documentation, courses and lectures, and direct inspection of existing skill repositories. All 20 registered sources were verified by API or HTTP fetch on 2027-01-01; no statistics are reported unless the cited source states them.
 
 | Document | Contents |
 | --- | --- |
@@ -287,9 +287,10 @@ Google NotebookLM is supported as an **optional** research aid through `notebook
 
 - `uv tool install notebooklm-mcp-cli` installed the CLI (`nlm`, `notebooklm-mcp`); the NotebookLM skill was installed for OpenCode and the `gemini-notebook-mcp` server entry was added to the OpenCode config with a backup of the original file.
 - **Blocker:** authentication requires an interactive Google OAuth browser flow. No profile exists (`nlm notebook list` → `Profile 'default' not found`), and `nlm auth storage set protected` reported `OS credential store unavailable or locked`. No credentials were requested, stored, or bypassed.
-- Therefore NotebookLM was **not** used to produce research claims in this repository, and none of the skills depend on it. The MCP server was not connectivity-tested because it requires the same credentials.
+- Therefore NotebookLM was **not** used to produce research claims in this repository, and none of the skills depend on it. Authenticated notebook operations remain untested because they require the same credentials.
+- The alternative `moodRobotics/notebooklm-mcp-server` **4.0.2** was temp-installed and its stdio MCP server answered `initialize` and listed 47 tools, but it also has no saved session and its authentication requires an interactive headed Chromium login.
 
-Setup for a machine with a browser and the security rules are in [`docs/NOTEBOOKLM.md`](docs/NOTEBOOKLM.md).
+Setup for a machine with a browser, the alternative-server probe, and the security rules are in [`docs/NOTEBOOKLM.md`](docs/NOTEBOOKLM.md).
 
 ## Security and licensing
 
