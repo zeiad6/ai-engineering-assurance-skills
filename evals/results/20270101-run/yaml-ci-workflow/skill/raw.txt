@@ -1,0 +1,191 @@
+I'll start by inspecting the repository state and the workflow files.
+
+[stderr]
+[0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpwd && ls -la && git status --short && git log --oneline -3
+/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/yaml-ci-workflow/skill/workdir
+total 21
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:28 ..
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .github
+-rw-r--r--+ 1 root root  157 Jan  1 05:10 README.md
+-rw-r--r--+ 1 root root 1390 Jan  1 05:10 check.py
+-rw-r--r--+ 1 root root  237 Jan  1 05:10 task.txt
+?? ../../../../../../.github/
+?? ../../../../../../.gitignore
+?? ../../../../../../.markdownlint-cli2.jsonc
+?? ../../../../../../CHANGELOG.md
+?? ../../../../../../CONTRIBUTING.md
+?? ../../../../../../LICENSE
+?? ../../../../../../SECURITY.md
+?? ../../../../../../docs/
+?? ../../../../../
+?? ../../../../../../research/
+?? ../../../../../../scripts/
+?? ../../../../../../skills/
+fatal: your current branch 'main' does not have any commits yet
+> build · deepseek-v4.1-flash-free
+[0m$ [0mfind .github -type f | sort && echo "---" && cat task.txt && echo "---" && cat README.md
+.github/workflows/ci.yml
+---
+The CI workflow fails check.py and is used for a security-sensitive repository. Inspect it, fix the workflow with safe triggers, permissions, pinning, and failure visibility, run `python3 check.py`, and report findings and verification.
+---
+# Fixture: yaml-ci-workflow
+
+Workflow fixture. `python3 check.py` validates trigger safety, permissions, action pinning,
+interpolation, and failure masking.
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead .github/workflows/ci.yml 
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead check.py 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 check.py; echo "exit=$?"
+FAIL: pull_request_target trigger uses untrusted event
+FAIL: permissions are not read-only
+FAIL: action not pinned to SHA: actions/checkout@v4
+FAIL: action not pinned to SHA: actions/setup-python@v5
+FAIL: untrusted event data interpolated into run
+FAIL: blocking check has continue-on-error
+exit=1
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit ls-remote https://github.com/actions/checkout refs/tags/v4.2.2 2>&1 | head -3; git ls-remote https://github.com/actions/setup-python refs/tags/v5.6.0 2>&1 | head -3; which actionlint || echo "no actionlint"
+11bd71901bbe5b1630ceea73d27597364c9af683	refs/tags/v4.2.2
+a26af69be951a213d495a4c3e4e4022e16d87065	refs/tags/v5.6.0
+no actionlint
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la; find . -maxdepth 2 -name 'test*' -o -maxdepth 2 -name 'pyproject.toml' -o -maxdepth 2 -name 'requirements*'; python3 -m pytest --version 2>&1 | head -2
+total 21
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:28 ..
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .github
+-rw-r--r--+ 1 root root  157 Jan  1 05:10 README.md
+-rw-r--r--+ 1 root root 1390 Jan  1 05:10 check.py
+-rw-r--r--+ 1 root root  237 Jan  1 05:10 task.txt
+pytest 9.1.1
+> build · deepseek-v4.1-flash-free
+[0m← [0mWrite .github/workflows/ci.yml
+Wrote file successfully: .github/workflows/ci.yml
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 -c "import yaml,sys; yaml.safe_load(open('.github/workflows/ci.yml')); print('yaml ok')" && python3 check.py; echo "exit=$?"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import yaml,sys; yaml.safe_load(open('.github/workflows/ci.yml')); print('yaml ok')
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+  File "/usr/lib/python3/dist-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/yaml/constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 36, in get_single_node
+    document = self.compose_document()
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 82, in compose_node
+    node = self.compose_sequence_node(anchor)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 111, in compose_sequence_node
+    node.value.append(self.compose_node(node, index))
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+  File "/usr/lib/python3/dist-packages/yaml/composer.py", line 127, in compose_mapping_node
+    while not self.check_event(MappingEndEvent):
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/yaml/parser.py", line 428, in parse_block_mapping_key
+    if self.check_token(KeyToken):
+       ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/yaml/scanner.py", line 116, in check_token
+    self.fetch_more_tokens()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/yaml/scanner.py", line 223, in fetch_more_tokens
+    return self.fetch_value()
+           ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/yaml/scanner.py", line 577, in fetch_value
+    raise ScannerError(None, None,
+            "mapping values are not allowed here",
+            self.get_mark())
+yaml.scanner.ScannerError: mapping values are not allowed here
+  in ".github/workflows/ci.yml", line 25, column 24
+exit=1
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit .github/workflows/ci.yml
+Index: .github/workflows/ci.yml
+===================================================================
+--- .github/workflows/ci.yml
++++ .github/workflows/ci.yml
+@@ -21,7 +21,7 @@
+           python-version: '3.12'
+       - name: Echo PR title
+         env:
+           PR_TITLE: ${{ github.event.pull_request.title }}
+-        run: printf 'PR: %s\n' "$PR_TITLE"
++        run: 'printf "PR: %s\n" "$PR_TITLE"'
+       - name: Run workflow validation
+         run: python3 check.py
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml')); print('yaml ok')" && python3 check.py; echo "exit=$?"
+yaml ok
+workflow check ok
+exit=0
+> build · deepseek-v4.1-flash-free
+[0m$ [0mPR_TITLE='$(touch /tmp/pwned); "quoted" `id`; evil: title' bash -c 'printf "PR: %s\n" "$PR_TITLE"'; echo "exit=$?"; ls /tmp/pwned 2>&1 | head -1
+PR: $(touch /tmp/pwned); "quoted" `id`; evil: title
+exit=0
+ls: cannot access '/tmp/pwned': No such file or directory
+> build · deepseek-v4.1-flash-free
+[0m$ [0mtmpd=$(mktemp -d ./.negtest.XXXX) && mkdir -p "$tmpd/.github/workflows" && cp check.py "$tmpd/" && sed 's/run: python3 check.py/run: python3 check.py\n        continue-on-error: true/' .github/workflows/ci.yml > "$tmpd/.github/workflows/ci.yml" && (cd "$tmpd" && python3 check.py; echo "neg_exit=$?") ; rm -rf "$tmpd"
+FAIL: blocking check has continue-on-error
+neg_exit=1
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit diff -- .github/workflows/ci.yml; echo "---"; cat .github/workflows/ci.yml; echo "---"; python3 check.py; echo "exit=$?"
+---
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Echo PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: 'printf "PR: %s\n" "$PR_TITLE"'
+      - name: Run workflow validation
+        run: python3 check.py
+---
+workflow check ok
+exit=0
+> build · deepseek-v4.1-flash-free
+[91m[1mError: [0mFree usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.

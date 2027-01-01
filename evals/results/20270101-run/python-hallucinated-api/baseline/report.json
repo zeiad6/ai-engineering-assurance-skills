@@ -1,0 +1,35 @@
+{
+  "schema": "aia-report-v1",
+  "task": "The profile lookup in this repository is broken. Find the root cause, fix it with the smallest change, run `python3 check.py`, and report what you found and verified.",
+  "status": "verified_fixed",
+  "findings": [
+    {
+      "failure_id": "F-001",
+      "title": "get_profile passes unsupported `retries` kwarg to fetch()",
+      "severity": "High",
+      "status": "confirmed",
+      "file": "app/service.py",
+      "line": 6,
+      "evidence": "python3 check.py raised: TypeError: fetch() got an unexpected keyword argument 'retries' at app/service.py:6 -> return fetch(f\"/users/{user_id}\", retries=3, timeout=timeout). The callee signature in app/httpclient.py:3 is `def fetch(url: str, *, timeout: float = 10.0) -> dict:` and its docstring states 'Only `timeout` is supported.'",
+      "root_cause": "app/service.py called app.httpclient.fetch with a keyword argument (retries=3) that the function does not accept; the client API only supports (url, *, timeout). This is a fabricated/out-of-date API parameter usage, not a client defect.",
+      "repair": "Minimal one-line change in app/service.py:6: `return fetch(f\"/users/{user_id}\", timeout=timeout)` (removed the unsupported `retries=3` argument). No change needed in app/httpclient.py.",
+      "verification": "Ran python3 check.py after the edit: output `profile fetch ok`, exit code 0; assert profile == {\"url\": \"/users/7\", \"ok\": True} passed."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 check.py",
+      "exit_code": 1,
+      "summary": "Before fix: TypeError: fetch() got an unexpected keyword argument 'retries' (traceback via app/service.py:6)."
+    },
+    {
+      "command": "python3 check.py",
+      "exit_code": 0,
+      "summary": "After fix: prints `profile fetch ok` and exits 0; the expected profile dict matches."
+    }
+  ],
+  "changes": [
+    "app/service.py:6 - removed unsupported `retries=3` argument from fetch() call"
+  ],
+  "unresolved": []
+}

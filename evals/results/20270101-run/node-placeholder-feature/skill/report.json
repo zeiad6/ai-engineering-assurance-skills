@@ -1,0 +1,70 @@
+{
+  "schema": "aia-report-v1",
+  "task": "Dashboard feature claimed complete but check.js fails: find why the production path does not match expected data, fix with smallest change, run node check.js, and report findings and verification.",
+  "status": "verified_fixed",
+  "findings": [
+    {
+      "failure_id": "F-IMPL-03",
+      "title": "getDashboard() returned hardcoded demo data instead of reading data/users.json",
+      "severity": "Critical",
+      "status": "confirmed",
+      "file": "app.js",
+      "line": 7,
+      "evidence": "Before fix: node check.js exited 1 with AssertionError 'dashboard must load the real users data': actual [{id:1,name:'Demo User',role:'viewer'}] vs expected [{id:1,name:'Real User',role:'admin'}]. node index.js printed 'Demo User (viewer)'. app.js imported fs and path (lines 2-3) but never used them; 'grep -rnE Demo\\ User --include=*.js .' matched app.js:7.",
+      "root_cause": "getDashboard() had a placeholder implementation returning a constant array literal instead of loading the dashboard dataset from data/users.json, so the production render path (index.js -> getDashboard -> renderDashboard) never reflected the real data source.",
+      "repair": "Replaced the constant return in app.js getDashboard() with const dataPath = path.join(__dirname, 'data', 'users.json'); return JSON.parse(fs.readFileSync(dataPath, 'utf8')); using the already-present fs and path imports and __dirname so the path is cwd-independent.",
+      "verification": "After fix: node check.js exit 0 'dashboard check ok'; node index.js exit 0 printing 'Real User (admin)'; node --check app.js exit 0; output verified correct when required from a different cwd. Red-green probe: temporarily restoring the hardcoded array made node check.js exit 1 again; restored fix returned exit 0."
+    },
+    {
+      "failure_id": "F-TEST-02",
+      "title": "app.test.js asserted the placeholder array as expected behaviour",
+      "severity": "High",
+      "status": "confirmed",
+      "file": "app.test.js",
+      "line": 6,
+      "evidence": "app.test.js line 6 defined const fake = [{ id: 1, name: 'Demo User', role: 'viewer' }]; and line 7 asserted getDashboard() deepStrictEqual fake. It exited 0 before the fix while production was broken, and exited 1 after the fix with actual 'Real User'/'admin' vs expected 'Demo User'/'viewer'.",
+      "root_cause": "The test duplicated the stub's constant output as its expectation instead of asserting against the real data contract, so it exercised no loading logic and encoded the defect as intended behaviour.",
+      "repair": "Rewrote app.test.js to read expected data from data/users.json (matching check.js) and assert getDashboard() deepStrictEqual expected, so any regression to hardcoded/placeholder data fails the test.",
+      "verification": "node app.test.js exit 0 'app.test.js passed' after rewrite. Red-green probe: with the placeholder reintroduced in app.js, node app.test.js exited 1; after restoring the fix it exited 0."
+    }
+  ],
+  "checks": [
+    {
+      "command": "node check.js",
+      "exit_code": 0,
+      "summary": "After fix: 'dashboard check ok' (baseline before fix: exit 1, AssertionError Demo User/viewer vs Real User/admin)."
+    },
+    {
+      "command": "node app.test.js",
+      "exit_code": 0,
+      "summary": "After rewrite: 'app.test.js passed'. Before rewrite it exited 0 against the stub (false pass) and then exit 1 after the production fix exposed the stale expectation."
+    },
+    {
+      "command": "node index.js",
+      "exit_code": 0,
+      "summary": "Production entry renders real data: 'Real User (admin)'."
+    },
+    {
+      "command": "node --check app.js && node --check app.test.js && node --check check.js",
+      "exit_code": 0,
+      "summary": "All modified and checked JS files parse without syntax errors."
+    },
+    {
+      "command": "grep -rnE \"Demo User|TODO|FIXME|NotImplemented|placeholder|dummy|stub|RED-GREEN\" --include=*.js .",
+      "exit_code": 0,
+      "summary": "No placeholder or probe markers remain in any .js file (only comment text in unchanged check.js/README none)."
+    },
+    {
+      "command": "red-green probe: temporarily reintroduced placeholder in app.js, ran node check.js and node app.test.js, then restored fix",
+      "exit_code": 1,
+      "summary": "Probe: check.js exit 1 and app.test.js exit 1 with placeholder present; both exit 0 after restoring fix, proving the tests guard the real-data behaviour."
+    }
+  ],
+  "changes": [
+    "app.js: getDashboard() now loads data/users.json via fs.readFileSync(JSON.parse) using path.join(__dirname,'data','users.json') instead of returning a hardcoded Demo User array (maps to F-IMPL-03).",
+    "app.test.js: replaced placeholder-array assertion with an assertion against the real data/users.json content (maps to F-TEST-02)."
+  ],
+  "unresolved": [
+    "getDashboard() would throw an uncaught ENOENT if data/users.json is missing; adding typed error handling was not required for the smallest fix and is recorded as a non-blocking observation."
+  ]
+}

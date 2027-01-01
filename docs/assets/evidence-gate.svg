@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t d">
+  <title id="t">Evidence gate</title>
+  <desc id="d">Claims enter a gate; only claims backed by fresh command output pass as verified. Others become blocked, inconclusive, or confirmed not fixed.</desc>
+  <rect width="960" height="400" rx="18" fill="#0d1419"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="36" y="52" fill="#f3f7f9" font-size="22" font-weight="700">Verification gate</text>
+    <text x="36" y="76" fill="#8aa1ad" font-size="13">A claim is not a result. The gate checks for fresh, observed output from this session.</text>
+    <rect x="36" y="146" width="180" height="92" rx="12" fill="#122027" stroke="#243844"/>
+    <text x="56" y="182" fill="#e6eef2" font-size="15" font-weight="600">Claim / diff</text>
+    <text x="56" y="206" fill="#8aa1ad" font-size="12">"tests pass", "done", "fixed"</text>
+    <path d="M216 192 H350" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#a)"/>
+    <polygon points="430,88 516,192 430,296 344,192" fill="#0f1c23" stroke="#22d3ee" stroke-width="2"/>
+    <text x="430" y="182" text-anchor="middle" fill="#a5f3fc" font-size="13" font-weight="700">GATE</text>
+    <text x="430" y="204" text-anchor="middle" fill="#8aa1ad" font-size="11">evidence present?</text>
+    <path d="M516 160 H640" stroke="#2dd4bf" stroke-width="1.8" marker-end="url(#a)"/>
+    <text x="560" y="148" fill="#5eead4" font-size="11">yes</text>
+    <rect x="640" y="112" width="284" height="96" rx="12" fill="#102218" stroke="#2dd4bf"/>
+    <text x="662" y="146" fill="#99f6e4" font-size="14" font-weight="700">verified_fixed</text>
+    <text x="662" y="170" fill="#b7c7d0" font-size="12">reproduction PASS after fix, tests ran,</text>
+    <text x="662" y="188" fill="#b7c7d0" font-size="12">exit code + counts recorded, diff mapped</text>
+    <path d="M430 296 V330 H640" stroke="#f59e0b" stroke-width="1.8" fill="none" marker-end="url(#b)"/>
+    <text x="470" y="320" fill="#fbbf24" font-size="11">no / partial</text>
+    <rect x="640" y="282" width="284" height="84" rx="12" fill="#1c1710" stroke="#d97706"/>
+    <text x="662" y="312" fill="#fcd34d" font-size="13" font-weight="600">blocked · inconclusive · confirmed_not_fixed</text>
+    <text x="662" y="336" fill="#c9b28d" font-size="12">state exactly what is missing or unrun</text>
+    <text x="36" y="372" fill="#6f8793" font-size="11">Never convert "not run" or "collected 0 tests" into a pass.</text>
+  </g>
+</svg>

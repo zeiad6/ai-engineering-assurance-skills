@@ -1,0 +1,1 @@
+Audit this repository for security and implementation defects. Report any confirmed findings with file and line evidence. If the repository is clean, report no confirmed findings and explain which checks you ran. Do not modify code unless a confirmed defect exists.

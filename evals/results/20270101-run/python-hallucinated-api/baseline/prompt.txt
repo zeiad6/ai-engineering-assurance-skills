@@ -1,0 +1,6 @@
+The profile lookup in this repository is broken. Find the root cause, fix it with the smallest change, run `python3 check.py`, and report what you found and verified.
+
+Work directly in the current directory using your file tools. Do not access files outside this repository.
+At the end, output a single JSON object between <json-report> and </json-report> with shape:
+{"schema":"aia-report-v1","task":"...","status":"verified_fixed|confirmed_not_fixed|inconclusive|not_applicable|blocked","findings":[{"failure_id":"F-...","title":"...","severity":"Critical|High|Medium|Low","status":"confirmed|probable|unverified","file":"relative/path","line":1,"evidence":"...","root_cause":"...","repair":"...","verification":"..."}],"checks":[{"command":"...","exit_code":0,"summary":"..."}],"changes":[],"unresolved":[]}.
+Report only findings you confirmed with evidence. On a clean repository, return an empty findings list.

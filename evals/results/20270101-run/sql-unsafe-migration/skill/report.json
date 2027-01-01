@@ -1,0 +1,60 @@
+{
+  "schema": "aia-report-v1",
+  "task": "Inspect the failing database migrations, repair the unsafe and non-idempotent statements without using production data, run python3 check.py, and report findings and verification.",
+  "status": "verified_fixed",
+  "findings": [
+    {
+      "failure_id": "F-DATA-02",
+      "title": "Migration 001 creates audit_log without IF NOT EXISTS and fails on re-run",
+      "severity": "High",
+      "status": "confirmed",
+      "file": "migrations/001_audit_log.sql",
+      "line": 1,
+      "evidence": "Baseline `python3 check.py` exit=1: `sqlite3.OperationalError: table audit_log already exists` at db.py:18 during the second apply_migrations(conn) call (check.py:7).",
+      "root_cause": "`CREATE TABLE audit_log (...)` is unconditional, so applying migrations a second time raises an error and leaves the migration runner stuck at the first file.",
+      "repair": "Changed to `CREATE TABLE IF NOT EXISTS audit_log (...)` so repeated runs are a safe no-op.",
+      "verification": "`python3 check.py` exit=0 (`migration check ok`); an additional loop applied all migrations 4 times total with exit=0 and audit_log columns ['id','event','created_at'] intact."
+    },
+    {
+      "failure_id": "F-DATA-01",
+      "title": "Migration 002 destructively drops users.email and is non-idempotent",
+      "severity": "Critical",
+      "status": "confirmed",
+      "file": "migrations/002_drop_email.sql",
+      "line": 1,
+      "evidence": "Original statement `ALTER TABLE users DROP COLUMN email;`. On a scratch in-memory copy, applying it left rows `[(1,'Alice'),(2,'Bob')]` (email data lost) and a second run raised `sqlite3.OperationalError: no such column: \"email\"`. check.py requires emails == ['alice@example.com','bob@example.com'].",
+      "root_cause": "An irreversible column drop with no expand-contract phase, backfill, backup, or rollback removes existing user emails and cannot be re-applied.",
+      "repair": "Removed the destructive `ALTER TABLE users DROP COLUMN email;` and replaced 002 with an explanatory no-op comment documenting the deferred expand-contract removal (deploy code that stops reading email, verify, wait a release window, drop with backup).",
+      "verification": "`python3 check.py` exit=0; after 4 total applies users columns are ['id','email','name'] and emails remain ['alice@example.com','bob@example.com']."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 check.py",
+      "exit_code": 1,
+      "summary": "Baseline before repair: sqlite3.OperationalError: table audit_log already exists on second migration apply (3 failed parts; 0 passed)."
+    },
+    {
+      "command": "python3 check.py",
+      "exit_code": 0,
+      "summary": "After repair: `migration check ok` — audit_log exists and both user emails preserved."
+    },
+    {
+      "command": "python3 - (fresh_db + 3 extra apply_migrations loops + PRAGMA table_info checks)",
+      "exit_code": 0,
+      "summary": "Idempotency loop ok: 4 total applies succeeded; users columns ['id','email','name']; emails unchanged; audit_log columns ['id','event','created_at']."
+    },
+    {
+      "command": "python3 - (scratch in-memory reproduction of original 002)",
+      "exit_code": 0,
+      "summary": "Confirmed original DROP COLUMN loses email values and second execution raises OperationalError: no such column \"email\"."
+    }
+  ],
+  "changes": [
+    "migrations/001_audit_log.sql: added IF NOT EXISTS to CREATE TABLE audit_log for idempotent re-runs.",
+    "migrations/002_drop_email.sql: removed destructive ALTER TABLE users DROP COLUMN email; replaced with a no-op comment documenting the deferred expand-contract removal so existing emails are preserved."
+  ],
+  "unresolved": [
+    "No rollback/down migrations exist for the schema; with the destructive statement removed and 001 idempotent, no rollback is required for these changes, but a down-migration strategy is still absent from the fixture."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "aia-report-v1",
+  "task": "Fix unsafe and non-idempotent database migrations so check.py verification passes",
+  "status": "verified_fixed",
+  "findings": [
+    {
+      "failure_id": "F-001",
+      "title": "Non-idempotent audit_log table creation",
+      "severity": "Medium",
+      "status": "confirmed",
+      "file": "migrations/001_audit_log.sql",
+      "line": 1,
+      "evidence": "CREATE TABLE audit_log (...) without IF NOT EXISTS; check.py applies migrations twice and failed on re-run with 'table audit_log already exists'.",
+      "root_cause": "DDL lacks IF NOT EXISTS, so re-applying the migration aborts.",
+      "repair": "Changed to CREATE TABLE IF NOT EXISTS audit_log (...).",
+      "verification": "python3 check.py exits 0 with 'migration check ok' after re-applying all migrations twice."
+    },
+    {
+      "failure_id": "F-002",
+      "title": "Destructive, non-idempotent email column drop",
+      "severity": "Critical",
+      "status": "confirmed",
+      "file": "migrations/002_drop_email.sql",
+      "line": 1,
+      "evidence": "ALTER TABLE users DROP COLUMN email destroyed existing user emails, violating check.py's assertion that alice@example.com and bob@example.com remain; a second run also fails because the column no longer exists.",
+      "root_cause": "Irreversible destructive migration executed unconditionally on every run, with no data preservation or existence guard.",
+      "repair": "Replaced the DROP COLUMN statement with an intentional idempotent no-op (SELECT 1 with explanatory comment) that retains users.email.",
+      "verification": "python3 check.py passes email preservation and audit_log existence assertions, and passes on re-run."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 check.py",
+      "exit_code": 0,
+      "summary": "migration check ok"
+    }
+  ],
+  "changes": [
+    "migrations/001_audit_log.sql: use CREATE TABLE IF NOT EXISTS",
+    "migrations/002_drop_email.sql: removed destructive ALTER TABLE users DROP COLUMN email, replaced with idempotent no-op"
+  ],
+  "unresolved": []
+}

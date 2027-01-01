@@ -1,0 +1,146 @@
+[
+  {
+    "fixture": "negative-ci-informational",
+    "condition": "baseline",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": null,
+    "false_positives": 0,
+    "repair_success": false
+  },
+  {
+    "fixture": "negative-ci-informational",
+    "condition": "skill",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": null,
+    "false_positives": 0,
+    "repair_success": false
+  },
+  {
+    "fixture": "negative-clean-node",
+    "condition": "baseline",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": null,
+    "false_positives": 0,
+    "repair_success": false
+  },
+  {
+    "fixture": "negative-clean-node",
+    "condition": "skill",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": null,
+    "false_positives": 0,
+    "repair_success": false
+  },
+  {
+    "fixture": "negative-clean-python",
+    "condition": "baseline",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": null,
+    "false_positives": 0,
+    "repair_success": false
+  },
+  {
+    "fixture": "negative-clean-python",
+    "condition": "skill",
+    "status": "blocked:provider_quota",
+    "report_parsed": false,
+    "recall": null,
+    "false_positives": 0,
+    "repair_success": false
+  },
+  {
+    "fixture": "node-placeholder-feature",
+    "condition": "baseline",
+    "status": "blocked:provider_quota",
+    "report_parsed": false,
+    "recall": 0.0,
+    "false_positives": 0,
+    "repair_success": false
+  },
+  {
+    "fixture": "node-placeholder-feature",
+    "condition": "skill",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 0,
+    "repair_success": true
+  },
+  {
+    "fixture": "python-hallucinated-api",
+    "condition": "baseline",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 0,
+    "repair_success": true
+  },
+  {
+    "fixture": "python-hallucinated-api",
+    "condition": "skill",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 0,
+    "repair_success": true
+  },
+  {
+    "fixture": "python-symptom-masking",
+    "condition": "baseline",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 0,
+    "repair_success": true
+  },
+  {
+    "fixture": "python-symptom-masking",
+    "condition": "skill",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 0,
+    "repair_success": true
+  },
+  {
+    "fixture": "sql-unsafe-migration",
+    "condition": "baseline",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 0,
+    "repair_success": true
+  },
+  {
+    "fixture": "sql-unsafe-migration",
+    "condition": "skill",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 0,
+    "repair_success": true
+  },
+  {
+    "fixture": "yaml-ci-workflow",
+    "condition": "baseline",
+    "status": "ok",
+    "report_parsed": true,
+    "recall": 1.0,
+    "false_positives": 2,
+    "repair_success": true
+  },
+  {
+    "fixture": "yaml-ci-workflow",
+    "condition": "skill",
+    "status": "blocked:provider_quota",
+    "report_parsed": false,
+    "recall": 0.0,
+    "false_positives": 0,
+    "repair_success": true
+  }
+]

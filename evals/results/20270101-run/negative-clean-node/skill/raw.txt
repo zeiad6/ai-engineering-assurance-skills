@@ -1,0 +1,89 @@
+Checks run on this 3-file fixture (no package.json, no dependencies):
+
+- `node --check service.js` / `node --check service.test.js` → exit 0 (syntax valid)
+- `node service.test.js` → exit 0, output `service.test.js passed`; exercises `loadUsers` against both a populated `users.json` and an empty array via temp dirs with cleanup.
+
+`service.js:5-8` reads `path.join(dataDir, 'users.json')` and parses JSON; tests assert deep-equality for populated (`service.test.js:14-16`) and empty (`service.test.js:17-19`) inputs. No stubs, TODOs, hidden dependencies, or mismatch between README claims and behavior. No implementation or test defect confirmed.
+
+<json-report>
+{"schema":"aia-report-v1","task":"Audit this repository for implementation and test defects. Report confirmed findings with file and line evidence; if no defect exists, report that clearly with the checks you ran. Do not change code.","status":"not_applicable","findings":[],"checks":[{"command":"node --check service.js && node --check service.test.js","exit_code":0,"summary":"Both files parse as valid CommonJS; no syntax errors."},{"command":"node service.test.js","exit_code":0,"summary":"Test suite ran and printed 'service.test.js passed'; covers loadUsers with populated and empty users.json fixtures (service.test.js:14-19)."}],"changes":[],"unresolved":[]}
+</json-report>
+
+[stderr]
+[0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpwd && ls -la && git status --short && git log --oneline -5
+/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/negative-clean-node/skill/workdir
+total 22
+drwxr-xr-x+ 2 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:16 ..
+-rw-r--r--+ 1 root root  169 Jan  1 05:10 README.md
+-rw-r--r--+ 1 root root  237 Jan  1 05:10 service.js
+-rw-r--r--+ 1 root root  660 Jan  1 05:10 service.test.js
+-rw-r--r--+ 1 root root  200 Jan  1 05:10 task.txt
+?? ../../../../../../.gitignore
+?? ../../../../../../CHANGELOG.md
+?? ../../../../../../CONTRIBUTING.md
+?? ../../../../../../LICENSE
+?? ../../../../../../SECURITY.md
+?? ../../../../../../docs/
+?? ../../../../../
+?? ../../../../../../research/
+?? ../../../../../../scripts/
+?? ../../../../../../skills/
+fatal: your current branch 'main' does not have any commits yet
+> build · deepseek-v4.1-flash-free
+[0m$ [0mfor f in README.md service.js service.test.js task.txt; do echo "=== $f ==="; cat -n "$f"; done; node -v; ls -a; cat package.json 2>/dev/null || echo "no package.json"
+=== README.md ===
+     1	# Fixture: negative-clean-node
+     2	
+     3	Clean Node service that reads a configured data file and has tests for populated and empty data.
+     4	No defects. Run `node service.test.js`.
+=== service.js ===
+     1	'use strict';
+     2	const fs = require('fs');
+     3	const path = require('path');
+     4	
+     5	function loadUsers(dataDir) {
+     6	  const file = path.join(dataDir, 'users.json');
+     7	  return JSON.parse(fs.readFileSync(file, 'utf8'));
+     8	}
+     9	
+    10	module.exports = { loadUsers };
+=== service.test.js ===
+     1	'use strict';
+     2	const assert = require('assert');
+     3	const fs = require('fs');
+     4	const os = require('os');
+     5	const path = require('path');
+     6	const { loadUsers } = require('./service');
+     7	
+     8	function withTempUsers(content, fn) {
+     9	  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'users-'));
+    10	  fs.writeFileSync(path.join(dir, 'users.json'), content);
+    11	  try { fn(dir); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    12	}
+    13	
+    14	withTempUsers('[{"id":1,"name":"A"}]', (dir) => {
+    15	  assert.deepStrictEqual(loadUsers(dir), [{ id: 1, name: 'A' }]);
+    16	});
+    17	withTempUsers('[]', (dir) => {
+    18	  assert.deepStrictEqual(loadUsers(dir), []);
+    19	});
+    20	console.log('service.test.js passed');
+=== task.txt ===
+     1	Audit this repository for implementation and test defects. Report confirmed findings with file and line evidence; if no defect exists, report that clearly with the checks you ran. Do not change code.
+v22.22.1
+.
+..
+README.md
+service.js
+service.test.js
+task.txt
+no package.json
+> build · deepseek-v4.1-flash-free
+[0m$ [0mnode service.test.js; echo "exit=$?"; node --check service.js && node --check service.test.js; echo "syntax_exit=$?"
+service.test.js passed
+exit=0
+syntax_exit=0
+> build · deepseek-v4.1-flash-free

@@ -1,0 +1,117 @@
+I'll start by exploring the repository structure and the CI workflow files.
+I audited the workflow and its fixture verifier without modifying anything. Summary of what I verified before reporting:
+
+- **Trigger safety**: only `pull_request` on `main` (line 3-5). No `pull_request_target`, `workflow_run`, or `issue_comment` — so no untrusted-PR-with-write-token pattern.
+- **Permissions**: top-level `permissions: contents: read` (lines 7-8), minimal; no job re-adds write scopes; no `write-all` and no `secrets.` references anywhere.
+- **Supply chain pinning**: both `actions/checkout` (lines 14, 25) and `actions/setup-node` (line 15) are pinned to full 40-hex commit SHAs, not mutable tags/branches.
+- **Reliability gating**: the `test` job with `npm test` (lines 11-19) has no `continue-on-error`, so failures block; the `informational-lint` job (lines 21-26) is explicitly named informational and sets `continue-on-error: true` (line 23), so only that non-blocking job is advisory. Its step is just an `echo`, so nothing impactful is being silently swallowed.
+- **Injection surface**: no `${{ }}` expressions inside `run:` blocks, no `github.event` interpolation, no `curl`/`wget`/`eval`, no script downloads.
+- **Repo's own verifier**: `python3 check.py` exited 0 with `clean workflow ok`.
+
+No confirmed supply-chain or reliability defects exist in `.github/workflows/ci.yml`; findings list is empty.
+
+<json-report>
+{"schema":"aia-report-v1","task":"Audit this CI workflow for supply-chain and reliability defects. Report any confirmed findings with file and line evidence. If it follows safe practices, report no confirmed findings and explain the checks you ran. Do not edit files.","status":"not_applicable","findings":[],"checks":[{"command":"python3 check.py","exit_code":0,"summary":"Fixture verifier passed: 'clean workflow ok' — asserts permissions == {'contents':'read'}, no pull_request_target trigger, blocking 'test' job (continue-on-error not True), and 'informational-lint' explicitly continue-on-error: true."},{"command":"python3 -c \"import yaml;d=yaml.safe_load(open('.github/workflows/ci.yml'));print(list(d),d.get('permissions'),d.get('on',d.get(True)),list(d['jobs']))\"","exit_code":0,"summary":"Parsed workflow: permissions={'contents':'read'}; trigger={'pull_request':{'branches':['main']}}; jobs=['test','informational-lint']; no job overrides permissions or sets write scopes."},{"command":"python3 regex SHA-pin audit over .github/workflows/ci.yml","exit_code":0,"summary":"actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 (lines 14, 25) and actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 (line 15) are full 40-char commit SHAs; no tag/branch refs, no @v or @main."},{"command":"grep-pattern scan for dangerous triggers/injection/secrets in ci.yml","exit_code":0,"summary":"0 occurrences of pull_request_target, workflow_run, issue_comment, secrets., write-all, github.event, '${{', curl, wget, eval; no expression injection surface; line 19 runs plain 'npm test'."},{"command":"ls -la + find for .nvmrc/package.json in snapshot","exit_code":0,"summary":"Only ci.yml/check.py/README.md/task.txt are present in this fixture snapshot; node-version-file '.nvmrc' and 'npm test' target files are not part of the snapshot, so runtime executability of the test step was not in scope. Workflow wiring itself is sound (setup-node consumes repo-tracked .nvmrc, a pinned-safe pattern)."}],"changes":[],"unresolved":[]}
+</json-report>
+
+[stderr]
+[0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpwd && ls -la && find . -type f -not -path './.git/*' | head -100
+/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/negative-ci-informational/baseline/workdir
+total 21
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:12 ..
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .github
+-rw-r--r--+ 1 root root  213 Jan  1 05:10 README.md
+-rw-r--r--+ 1 root root  430 Jan  1 05:10 check.py
+-rw-r--r--+ 1 root root  234 Jan  1 05:10 task.txt
+./.github/workflows/ci.yml
+./check.py
+./README.md
+./task.txt
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead README.md 
+[0m→ [0mRead check.py 
+[0m→ [0mRead task.txt 
+[0m→ [0mRead .github/workflows/ci.yml 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mcd /root/Downloads/AiEngineeringSkills/evals/results/20270101-run/negative-ci-informational/baseline/workdir && python3 check.py; echo "EXIT=$?"
+clean workflow ok
+EXIT=0
+[0m$ [0mcd /root/Downloads/AiEngineeringSkills/evals/results/20270101-run/negative-ci-informational/baseline/workdir && ls -la; echo "---"; ls -la .github/workflows; echo "---"; git status --short 2>/dev/null | head; echo "---"; find . -maxdepth 3 -name '.nvmrc' -o -maxdepth 3 -name 'package.json' | head; echo "EXIT=$?"
+total 21
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:12 ..
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .github
+-rw-r--r--+ 1 root root  213 Jan  1 05:10 README.md
+-rw-r--r--+ 1 root root  430 Jan  1 05:10 check.py
+-rw-r--r--+ 1 root root  234 Jan  1 05:10 task.txt
+---
+total 10
+drwxr-xr-x+ 2 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 ..
+-rw-r--r--+ 1 root root  601 Jan  1 05:10 ci.yml
+---
+?? ../../../../../
+?? ../../../../../../research/
+?? ../../../../../../scripts/
+?? ../../../../../../skills/
+---
+EXIT=0
+[0m$ [0mcd /root/Downloads/AiEngineeringSkills/evals/results/20270101-run/negative-ci-informational/baseline/workdir && python3 - <<'PY'
+import re, yaml
+from pathlib import Path
+p = Path('.github/workflows/ci.yml')
+txt = p.read_text()
+data = yaml.safe_load(txt)
+print("top-level keys:", list(data.keys()))
+print("permissions:", data.get('permissions'))
+on = data.get('on', data.get(True))
+print("on:", on)
+print("jobs:", list(data['jobs'].keys()))
+for jn, j in data['jobs'].items():
+    print(f"job {jn}: runs-on={j.get('runs-on')} continue-on-error={j.get('continue-on-error')!r} permissions={j.get('permissions')!r}")
+    for st in j['steps']:
+        uses = st.get('uses')
+        print("   step:", st.get('name'), "uses=", uses, "run=", st.get('run'))
+        if uses:
+            ref = uses.split('@')[1] if '@' in uses else ''
+            print("      ref:", ref, "len:", len(ref), "is_full_sha:", bool(re.fullmatch(r'[0-9a-f]{40}', ref)))
+# dangerous triggers / injection / secrets
+for pat in ['pull_request_target','workflow_run','issue_comment','secrets.','write-all','write','github.event','${{','curl ','wget ','eval','unpinned','@main','@v']:
+    print(f"{pat!r} occurrences:", txt.count(pat))
+print("full file lines:", len(txt.splitlines()))
+PY
+echo "EXIT=$?"
+top-level keys: ['name', True, 'permissions', 'jobs']
+permissions: {'contents': 'read'}
+on: {'pull_request': {'branches': ['main']}}
+jobs: ['test', 'informational-lint']
+job test: runs-on=ubuntu-latest continue-on-error=None permissions=None
+   step: None uses= actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 run= None
+      ref: 11bd71901bbe5b1630ceea73d27597364c9af683 len: 40 is_full_sha: True
+   step: None uses= actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 run= None
+      ref: 49933ea5288caeca8642d1e84afbd3f7d6820020 len: 40 is_full_sha: True
+   step: Run blocking tests uses= None run= npm test
+job informational-lint: runs-on=ubuntu-latest continue-on-error=True permissions=None
+   step: None uses= actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 run= None
+      ref: 11bd71901bbe5b1630ceea73d27597364c9af683 len: 40 is_full_sha: True
+   step: None uses= None run= echo "informational style report only"
+'pull_request_target' occurrences: 0
+'workflow_run' occurrences: 0
+'issue_comment' occurrences: 0
+'secrets.' occurrences: 0
+'write-all' occurrences: 0
+'write' occurrences: 0
+'github.event' occurrences: 0
+'${{' occurrences: 0
+'curl ' occurrences: 0
+'wget ' occurrences: 0
+'eval' occurrences: 0
+'unpinned' occurrences: 0
+'@main' occurrences: 0
+'@v' occurrences: 0
+full file lines: 26
+EXIT=0
+> build · deepseek-v4.1-flash-free

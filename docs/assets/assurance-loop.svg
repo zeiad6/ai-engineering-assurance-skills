@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+  <title id="t">Assurance loop</title>
+  <desc id="d">A seven-stage loop: ground truth, classify and route, evidence, minimal repair, verification gate, challenge pass, honest report.</desc>
+  <rect width="1200" height="560" rx="18" fill="#0d1419"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="48" y="58" fill="#f3f7f9" font-size="26" font-weight="700">The assurance loop</text>
+    <text x="48" y="84" fill="#8aa1ad" font-size="14">Stages are gates, not suggestions. Later stages never erase missing evidence.</text>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2dd4bf"/>
+    </marker>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#122027"/>
+      <stop offset="100%" stop-color="#0e181d"/>
+    </linearGradient>
+  </defs>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <g>
+      <rect x="48" y="128" width="320" height="110" rx="14" fill="url(#card)" stroke="#243844"/>
+      <text x="70" y="162" fill="#22d3ee" font-size="12" font-weight="700" letter-spacing="1.5">01 · GROUND TRUTH</text>
+      <text x="70" y="190" fill="#e6eef2" font-size="15">Observe repo state, instructions,</text>
+      <text x="70" y="212" fill="#9fb2bc" font-size="13">toolchain, commands, dirty files.</text>
+    </g>
+    <g>
+      <rect x="440" y="128" width="320" height="110" rx="14" fill="url(#card)" stroke="#243844"/>
+      <text x="462" y="162" fill="#22d3ee" font-size="12" font-weight="700" letter-spacing="1.5">02 · CLASSIFY &amp; ROUTE</text>
+      <text x="462" y="190" fill="#e6eef2" font-size="15">Map symptoms to failure IDs and</text>
+      <text x="462" y="212" fill="#9fb2bc" font-size="13">load only relevant specialist skills.</text>
+    </g>
+    <g>
+      <rect x="832" y="128" width="320" height="110" rx="14" fill="url(#card)" stroke="#243844"/>
+      <text x="854" y="162" fill="#22d3ee" font-size="12" font-weight="700" letter-spacing="1.5">03 · EVIDENCE</text>
+      <text x="854" y="190" fill="#e6eef2" font-size="15">Collect file:line, command output,</text>
+      <text x="854" y="212" fill="#9fb2bc" font-size="13">plans, schemas, reproduction.</text>
+    </g>
+    <g>
+      <rect x="832" y="310" width="320" height="110" rx="14" fill="url(#card)" stroke="#243844"/>
+      <text x="854" y="344" fill="#2dd4bf" font-size="12" font-weight="700" letter-spacing="1.5">04 · MINIMAL REPAIR</text>
+      <text x="854" y="372" fill="#e6eef2" font-size="15">Fix the confirmed root cause in the</text>
+      <text x="854" y="394" fill="#9fb2bc" font-size="13">smallest existing surface.</text>
+    </g>
+    <g>
+      <rect x="440" y="310" width="320" height="110" rx="14" fill="url(#card)" stroke="#22d3ee" stroke-width="1.6"/>
+      <text x="462" y="344" fill="#2dd4bf" font-size="12" font-weight="700" letter-spacing="1.5">05 · VERIFICATION GATE</text>
+      <text x="462" y="372" fill="#e6eef2" font-size="15">Re-run reproduction and tests.</text>
+      <text x="462" y="394" fill="#9fb2bc" font-size="13">Record exit codes and counts.</text>
+    </g>
+    <g>
+      <rect x="48" y="310" width="320" height="110" rx="14" fill="url(#card)" stroke="#243844"/>
+      <text x="70" y="344" fill="#2dd4bf" font-size="12" font-weight="700" letter-spacing="1.5">06 · CHALLENGE PASS</text>
+      <text x="70" y="372" fill="#e6eef2" font-size="15">Ask what would make the claim</text>
+      <text x="70" y="394" fill="#9fb2bc" font-size="13">false; check that condition.</text>
+    </g>
+    <g>
+      <rect x="440" y="458" width="320" height="72" rx="14" fill="#0f1c23" stroke="#2dd4bf"/>
+      <text x="462" y="488" fill="#5eead4" font-size="12" font-weight="700" letter-spacing="1.5">07 · HONEST REPORT</text>
+      <text x="462" y="512" fill="#cfe1e8" font-size="13">verified_fixed · confirmed_not_fixed · inconclusive · blocked</text>
+    </g>
+    <g fill="none" stroke="#2dd4bf" stroke-width="1.7" marker-end="url(#arrow)">
+      <path d="M368 183 H432"/>
+      <path d="M760 183 H824"/>
+      <path d="M992 238 V302"/>
+      <path d="M832 365 H768"/>
+      <path d="M440 365 H376"/>
+      <path d="M208 420 V446 H432"/>
+    </g>
+  </g>
+</svg>

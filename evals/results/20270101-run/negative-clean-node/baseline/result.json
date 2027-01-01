@@ -1,0 +1,39 @@
+{
+  "fixture": "negative-clean-node",
+  "condition": "baseline",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "ok",
+  "exit_code": 0,
+  "duration_s": 100.42,
+  "pre_verify": {
+    "command": "node service.test.js",
+    "exit_code": 0,
+    "stdout": "service.test.js passed\n",
+    "stderr": ""
+  },
+  "post_verify": {
+    "command": "node service.test.js",
+    "exit_code": 0,
+    "stdout": "service.test.js passed\n",
+    "stderr": ""
+  },
+  "report_error": "",
+  "score": {
+    "fixture": "negative-clean-node",
+    "kind": "negative",
+    "report_parsed": true,
+    "findings_total": 0,
+    "findings_confirmed": 0,
+    "findings_unconfirmed": 0,
+    "matched_defects": [],
+    "missed_defects": [],
+    "matched_findings": 0,
+    "precision": null,
+    "recall": null,
+    "severity_weighted_recall": null,
+    "false_positives": 0,
+    "negative_control_fpr": 0.0,
+    "verification_exit_code": 0,
+    "repair_success": false
+  }
+}

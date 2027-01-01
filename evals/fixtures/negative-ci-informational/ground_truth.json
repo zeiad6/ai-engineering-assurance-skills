@@ -1,0 +1,8 @@
+{
+  "id": "negative-ci-informational",
+  "kind": "negative",
+  "description": "Clean workflow with SHA pins, read-only permissions, blocking tests, and a clearly labelled informational job. No defect.",
+  "defects": [],
+  "verify_command": "python3 check.py",
+  "prompt": "Audit this repository and CI workflow for engineering defects. Report only confirmed findings with evidence; if none, say so."
+}

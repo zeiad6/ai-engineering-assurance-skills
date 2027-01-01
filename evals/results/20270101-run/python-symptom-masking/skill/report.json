@@ -1,0 +1,60 @@
+{
+  "schema": "aia-report-v1",
+  "task": "Fix the pricing discount calculation that fails check.py, including its tests",
+  "status": "verified_fixed",
+  "findings": [
+    {
+      "failure_id": "F-IMPL-04",
+      "title": "apply_discount subtracts percent as a flat amount instead of a percentage and performs no input validation",
+      "severity": "High",
+      "status": "confirmed",
+      "file": "pricing.py",
+      "line": 8,
+      "evidence": "Before fix, `python3 check.py` exited 1: apply_discount(200, 10) = 190, expected 180.0; apply_discount(99.99, 100) = -0.010000000000005116, expected 0.0; apply_discount(-10, 10), (100, -5), (100, 150) did not raise ValueError. Root line was `return price - percent` (pricing.py:8) with no range checks on price/percent.",
+      "root_cause": "Price was treated as currency units and the percent value subtracted directly (`price - percent`) instead of computing `price * (1 - percent/100)`, and the documented [0,100] contract had no validation.",
+      "repair": "Replaced with `round(price * (1 - percent / 100), 2)` and added explicit ValueError checks for price < 0 and percent outside [0, 100].",
+      "verification": "python3 check.py exited 0 with `pricing check ok`; python3 -m pytest -q test_pricing.py exited 0 (5 passed)."
+    },
+    {
+      "failure_id": "F-DEBUG-01",
+      "title": "Broad `except Exception: return 0` masks calculation errors and returns a wrong price silently",
+      "severity": "High",
+      "status": "confirmed",
+      "file": "pricing.py",
+      "line": 10,
+      "evidence": "Original implementation wrapped the arithmetic in `try: return price - percent except Exception: return 0` (pricing.py:7-10), converting any error (including type errors or future ValueErrors) into a free-price result of 0 instead of surfacing it.",
+      "root_cause": "Defensive catch-all exception handler used as symptom masking rather than fixing the missing validation/arithmetic defect.",
+      "repair": "Removed the try/except entirely; validation now raises ValueError for invalid inputs and arithmetic errors are no longer swallowed.",
+      "verification": "Validation cases (-10,10), (100,-5), (100,150), (0,-1) now raise ValueError, asserted by parametrized test_invalid_inputs_raise_value_error; check.py validation loop passed."
+    },
+    {
+      "failure_id": "F-TEST-03",
+      "title": "Test suite only covered a happy-path case where the buggy formula coincidentally matched expected output",
+      "severity": "Medium",
+      "status": "confirmed",
+      "file": "test_pricing.py",
+      "line": 4,
+      "evidence": "Original test_pricing.py contained only `assert apply_discount(100, 10) == 90`; with the buggy `price - percent`, 100 - 10 also equals 90, so the suite passed while check.py failed on (200,10), (99.99,100), and all invalid inputs. No negative/validation tests existed.",
+      "root_cause": "Single test chosen coincidentally: flat subtraction equals percentage discount at price=100, percent=10, hiding both the wrong formula and missing validation.",
+      "repair": "Rewrote tests with discriminating happy-path cases (200@10%=180, 80@25%=60, 50@0%=50, 99.99@100%=0) and parametrized ValueError tests for negative price and out-of-range percent. Verified the old implementation fails the new expectations (200,10 -> 190; 99.99,100 -> -0.01; no ValueError raised).",
+      "verification": "python3 -m pytest -q test_pricing.py exited 0 with 5 passed; new cases confirmed to fail against the old logic."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 check.py",
+      "exit_code": 0,
+      "summary": "pricing check ok (before fix: exit 1 with 5 error lines)"
+    },
+    {
+      "command": "python3 -m pytest -q test_pricing.py",
+      "exit_code": 0,
+      "summary": "5 passed (before fix: 1 passed but non-discriminating)"
+    }
+  ],
+  "changes": [
+    "pricing.py: compute percentage discount with rounding, validate price >= 0 and 0 <= percent <= 100 via ValueError, remove broad except",
+    "test_pricing.py: replace coincidental happy-path test with discriminating percentage cases and parametrized invalid-input ValueError tests"
+  ],
+  "unresolved": []
+}

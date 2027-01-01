@@ -1,0 +1,51 @@
+name: Evaluation harness checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python -m pip install --disable-pip-version-check "PyYAML==6.0.2"
+
+      - name: Verify fixtures and controls
+        run: python3 evals/scripts/check_fixtures.py
+
+      - name: Run scorer self-test
+        run: python3 evals/scripts/selftest.py
+
+      - name: Validate recorded results
+        run: python3 scripts/validate-results.py
+
+      - name: Score CLI smoke check on a recorded report
+        run: |
+          REPORT=$(find evals/results -name raw.txt | sort | head -1)
+          GT=$(find evals/fixtures -name ground_truth.json | sort | head -1)
+          if [ -n "$REPORT" ] && [ -n "$GT" ]; then
+            python3 evals/scripts/score.py --report "$REPORT" --ground-truth "$GT" --verify-exit-code 1
+          else
+            echo "No recorded report available; skipping CLI smoke check"
+          fi
+
+      - name: Note on model-based evaluations
+        run: |
+          echo "Model-based evaluations are run manually with an authenticated model:"
+          echo "  python3 scripts/run-evaluations.py --timeout 240"
+          echo "They are not part of default CI because no model provider is configured on public runners."

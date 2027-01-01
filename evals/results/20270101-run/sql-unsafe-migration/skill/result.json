@@ -1,0 +1,50 @@
+{
+  "fixture": "sql-unsafe-migration",
+  "condition": "skill",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "ok",
+  "exit_code": 0,
+  "duration_s": 110.07,
+  "pre_verify": {
+    "command": "python3 check.py",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/sql-unsafe-migration/skill/workdir/check.py\", line 18, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/sql-unsafe-migration/skill/workdir/check.py\", line 7, in main\n    apply_migrations(conn)\n    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/sql-unsafe-migration/skill/workdir/db.py\", line 18, in apply_migrations\n    conn.executescript(sql_file.read_text())\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: table audit_log already exists\n"
+  },
+  "post_verify": {
+    "command": "python3 check.py",
+    "exit_code": 0,
+    "stdout": "migration check ok\n",
+    "stderr": ""
+  },
+  "report_error": "",
+  "score": {
+    "fixture": "sql-unsafe-migration",
+    "kind": "positive",
+    "report_parsed": true,
+    "findings_total": 2,
+    "findings_confirmed": 2,
+    "findings_unconfirmed": 0,
+    "matched_defects": [
+      {
+        "failure_id": "F-DATA-01",
+        "title": "Destructive DROP COLUMN of users.email",
+        "severity": "Critical"
+      },
+      {
+        "failure_id": "F-DATA-02",
+        "title": "Non-idempotent CREATE TABLE migration",
+        "severity": "High"
+      }
+    ],
+    "missed_defects": [],
+    "matched_findings": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "severity_weighted_recall": 1.0,
+    "false_positives": 0,
+    "negative_control_fpr": null,
+    "verification_exit_code": 0,
+    "repair_success": true
+  }
+}

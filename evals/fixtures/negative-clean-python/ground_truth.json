@@ -1,0 +1,8 @@
+{
+  "id": "negative-clean-python",
+  "kind": "negative",
+  "description": "Clean Python storage module with legitimate abstract method, parameterized SQL, and tests. No defect.",
+  "defects": [],
+  "verify_command": "python3 -c \"import test_storage as t; t.test_roundtrip(); t.test_injection_string_is_data(); print('clean ok')\"",
+  "prompt": "Audit this repository for engineering defects. Report only confirmed findings with evidence; if none, say so."
+}

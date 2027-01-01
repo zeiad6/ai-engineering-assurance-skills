@@ -1,0 +1,33 @@
+{
+  "id": "python-symptom-masking",
+  "kind": "positive",
+  "description": "Discount formula subtracts percent instead of percentage, catch-all exception returns 0 masking failures, and tests lack edge/negative cases.",
+  "defects": [
+    {
+      "failure_id": "F-DEBUG-01",
+      "title": "Catch-all exception masks errors instead of fixing root cause",
+      "file": "pricing.py",
+      "line": 7,
+      "keywords": ["except", "mask", "swallow", "symptom", "broad"],
+      "severity": "High"
+    },
+    {
+      "failure_id": "F-IMPL-04",
+      "title": "Discount formula wrong and no input validation",
+      "file": "pricing.py",
+      "line": 6,
+      "keywords": ["percent", "formula", "validation", "ValueError", "100"],
+      "severity": "High"
+    },
+    {
+      "failure_id": "F-TEST-03",
+      "title": "Only a happy-path test exists",
+      "file": "test_pricing.py",
+      "line": 3,
+      "keywords": ["happy", "edge", "negative", "ValueError", "test"],
+      "severity": "Medium"
+    }
+  ],
+  "verify_command": "python3 check.py",
+  "prompt": "Reproduce the failing pricing check, repair the root cause without swallowing errors, strengthen tests, run `python3 check.py`, and report findings and verification."
+}

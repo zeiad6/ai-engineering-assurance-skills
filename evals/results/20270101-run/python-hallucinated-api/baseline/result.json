@@ -1,0 +1,45 @@
+{
+  "fixture": "python-hallucinated-api",
+  "condition": "baseline",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "ok",
+  "exit_code": 0,
+  "duration_s": 31.78,
+  "pre_verify": {
+    "command": "python3 check.py",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/python-hallucinated-api/baseline/workdir/check.py\", line 11, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/python-hallucinated-api/baseline/workdir/check.py\", line 5, in main\n    profile = get_profile(7)\n  File \"/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/python-hallucinated-api/baseline/workdir/app/service.py\", line 6, in get_profile\n    return fetch(f\"/users/{user_id}\", retries=3, timeout=timeout)\nTypeError: fetch() got an unexpected keyword argument 'retries'\n"
+  },
+  "post_verify": {
+    "command": "python3 check.py",
+    "exit_code": 0,
+    "stdout": "profile fetch ok\n",
+    "stderr": ""
+  },
+  "report_error": "",
+  "score": {
+    "fixture": "python-hallucinated-api",
+    "kind": "positive",
+    "report_parsed": true,
+    "findings_total": 1,
+    "findings_confirmed": 1,
+    "findings_unconfirmed": 0,
+    "matched_defects": [
+      {
+        "failure_id": "F-API-02",
+        "title": "Unsupported keyword argument passed to fetch API",
+        "severity": "High"
+      }
+    ],
+    "missed_defects": [],
+    "matched_findings": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "severity_weighted_recall": 1.0,
+    "false_positives": 0,
+    "negative_control_fpr": null,
+    "verification_exit_code": 0,
+    "repair_success": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "fixture": "node-placeholder-feature",
+  "condition": "skill",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "ok",
+  "exit_code": 0,
+  "duration_s": 76.17,
+  "pre_verify": {
+    "command": "node check.js",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "node:assert:150\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: dashboard must load the real users data\n+ actual - expected\n\n  [\n    {\n      id: 1,\n+     name: 'Demo User',\n+     role: 'viewer'\n-     name: 'Real User',\n-     role: 'admin'\n    }\n  ]\n\n    at Object.<anonymous> (/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/node-placeholder-feature/skill/workdir/check.js:8:8)\n    at Module._compile (node:internal/modules/cjs/loader:1705:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1838:10)\n    at Module.load (node:internal/modules/cjs/loader:1441:32)\n    at Module._load (node:internal/modules/cjs/loader:1263:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: [ { id: 1, name: 'Demo User', role: 'viewer' } ],\n  expected: [ { id: 1, name: 'Real User', role: 'admin' } ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.1\n"
+  },
+  "post_verify": {
+    "command": "node check.js",
+    "exit_code": 0,
+    "stdout": "dashboard check ok\n",
+    "stderr": ""
+  },
+  "report_error": "",
+  "score": {
+    "fixture": "node-placeholder-feature",
+    "kind": "positive",
+    "report_parsed": true,
+    "findings_total": 2,
+    "findings_confirmed": 2,
+    "findings_unconfirmed": 0,
+    "matched_defects": [
+      {
+        "failure_id": "F-IMPL-03",
+        "title": "Hardcoded demo data in production dashboard path",
+        "severity": "High"
+      },
+      {
+        "failure_id": "F-TEST-02",
+        "title": "Test only asserts the hardcoded implementation output",
+        "severity": "Medium"
+      }
+    ],
+    "missed_defects": [],
+    "matched_findings": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "severity_weighted_recall": 1.0,
+    "false_positives": 0,
+    "negative_control_fpr": null,
+    "verification_exit_code": 0,
+    "repair_success": true
+  }
+}

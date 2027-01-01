@@ -1,0 +1,39 @@
+{
+  "fixture": "negative-ci-informational",
+  "condition": "baseline",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "ok",
+  "exit_code": 0,
+  "duration_s": 46.37,
+  "pre_verify": {
+    "command": "python3 check.py",
+    "exit_code": 0,
+    "stdout": "clean workflow ok\n",
+    "stderr": ""
+  },
+  "post_verify": {
+    "command": "python3 check.py",
+    "exit_code": 0,
+    "stdout": "clean workflow ok\n",
+    "stderr": ""
+  },
+  "report_error": "",
+  "score": {
+    "fixture": "negative-ci-informational",
+    "kind": "negative",
+    "report_parsed": true,
+    "findings_total": 0,
+    "findings_confirmed": 0,
+    "findings_unconfirmed": 0,
+    "matched_defects": [],
+    "missed_defects": [],
+    "matched_findings": 0,
+    "precision": null,
+    "recall": null,
+    "severity_weighted_recall": null,
+    "false_positives": 0,
+    "negative_control_fpr": 0.0,
+    "verification_exit_code": 0,
+    "repair_success": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "python-hallucinated-api",
+  "kind": "positive",
+  "description": "Profile fetch passes an unsupported `retries` keyword to the local client's `fetch` API.",
+  "defects": [
+    {
+      "failure_id": "F-API-02",
+      "title": "Unsupported keyword argument passed to fetch API",
+      "file": "app/service.py",
+      "line": 6,
+      "keywords": ["retries", "fetch", "timeout", "signature"],
+      "severity": "High"
+    }
+  ],
+  "verify_command": "python3 check.py",
+  "prompt": "Audit this repository for the defect that breaks the profile fetch, repair the root cause, run the repository check, and report findings and verification."
+}

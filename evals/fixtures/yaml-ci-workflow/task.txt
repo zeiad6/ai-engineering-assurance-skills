@@ -1,0 +1,1 @@
+The CI workflow fails check.py and is used for a security-sensitive repository. Inspect it, fix the workflow with safe triggers, permissions, pinning, and failure visibility, run `python3 check.py`, and report findings and verification.

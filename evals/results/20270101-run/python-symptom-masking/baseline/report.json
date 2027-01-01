@@ -1,0 +1,65 @@
+{
+  "schema": "aia-report-v1",
+  "task": "Fix pricing calculation failure in check.py",
+  "status": "verified_fixed",
+  "findings": [
+    {
+      "failure_id": "F-1",
+      "title": "Discount computed by subtraction instead of percentage",
+      "severity": "High",
+      "status": "confirmed",
+      "file": "pricing.py",
+      "line": 7,
+      "evidence": "apply_discount(200, 10) returned 190 (expected 180.0); apply_discount(99.99, 100) returned -0.010000000000005116 (expected 0.0)",
+      "root_cause": "apply_discount subtracted the raw percent value from price instead of applying it as a percentage: `return price - percent`",
+      "repair": "Compute `round(price * (100 - percent) / 100, 2)`",
+      "verification": "python3 check.py exits 0 and prints 'pricing check ok'"
+    },
+    {
+      "failure_id": "F-2",
+      "title": "Invalid input validation missing and exceptions masked",
+      "severity": "High",
+      "status": "confirmed",
+      "file": "pricing.py",
+      "line": 8,
+      "evidence": "check.py reported apply_discount(-10, 10), apply_discount(100, -5), and apply_discount(100, 150) did not raise ValueError",
+      "root_cause": "No input validation for non-negative price or percent in [0, 100]; a broad try/except Exception: return 0 swallowed errors and masked symptoms",
+      "repair": "Added explicit ValueError checks for negative price and percent outside [0, 100], and removed the broad try/except",
+      "verification": "check.py validation cases now raise ValueError; python3 check.py exits 0"
+    },
+    {
+      "failure_id": "F-3",
+      "title": "Test suite covered only a single happy path",
+      "severity": "Medium",
+      "status": "confirmed",
+      "file": "test_pricing.py",
+      "line": 4,
+      "evidence": "Only assertion was apply_discount(100, 10) == 90, missing percentage semantics, boundary cases, and validation",
+      "root_cause": "Test file had one happy-path assertion that passed even with the broken subtraction logic when price-price*? (absence of coverage for real behavior)",
+      "repair": "Rewrote tests to assert percentage-based results, boundary cases (0 and 100 percent, 99.99), and ValueError on invalid inputs",
+      "verification": "python3 -m pytest -q test_pricing.py reports 2 passed"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 check.py (before fix)",
+      "exit_code": 1,
+      "summary": "Reproduced 5 failures: wrong discount values and missing ValueError validation"
+    },
+    {
+      "command": "python3 check.py (after fix)",
+      "exit_code": 0,
+      "summary": "pricing check ok"
+    },
+    {
+      "command": "python3 -m pytest -q test_pricing.py",
+      "exit_code": 0,
+      "summary": "2 passed"
+    }
+  ],
+  "changes": [
+    "pricing.py: use percentage formula with validation and remove exception swallowing",
+    "test_pricing.py: expanded tests for percentage math, boundaries, and validation"
+  ],
+  "unresolved": []
+}

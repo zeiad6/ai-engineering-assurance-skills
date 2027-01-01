@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+  <title id="t">Failure taxonomy map</title>
+  <desc id="d">Sixteen failure categories with pattern counts, grouped into five domains.</desc>
+  <rect width="1200" height="640" rx="18" fill="#0d1419"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="44" y="56" fill="#f3f7f9" font-size="24" font-weight="700">Failure taxonomy · 16 categories · 71 patterns</text>
+    <text x="44" y="80" fill="#8aa1ad" font-size="13">IDs are stable (F-&lt;AREA&gt;-NN) and map to skills in the generated mapping document.</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <g fill="#122027" stroke="#243844">
+      <rect x="44" y="110" width="270" height="230" rx="14"/>
+      <rect x="334" y="110" width="270" height="230" rx="14"/>
+      <rect x="624" y="110" width="270" height="230" rx="14"/>
+      <rect x="914" y="110" width="242" height="230" rx="14"/>
+      <rect x="44" y="360" width="270" height="236" rx="14"/>
+      <rect x="334" y="360" width="270" height="236" rx="14"/>
+      <rect x="624" y="360" width="270" height="236" rx="14"/>
+      <rect x="914" y="360" width="242" height="236" rx="14"/>
+    </g>
+    <g font-size="12" font-weight="700" letter-spacing="1.3" fill="#22d3ee">
+      <text x="64" y="140">UNDERSTAND</text>
+      <text x="354" y="140">BUILD</text>
+      <text x="644" y="140">PROTECT</text>
+      <text x="934" y="140">OPERATE</text>
+      <text x="64" y="390">VERIFY</text>
+      <text x="354" y="390">REFACTOR</text>
+      <text x="644" y="390">INTEGRATE</text>
+      <text x="934" y="390">META</text>
+    </g>
+    <g fill="#e6eef2" font-size="14">
+      <text x="64" y="176">Requirements planning · 5</text>
+      <text x="64" y="204">Repository context · 5</text>
+      <text x="64" y="232">API &amp; dependencies · 5</text>
+      <text x="354" y="176">Implementation completeness · 5</text>
+      <text x="354" y="204">Testing · 5</text>
+      <text x="354" y="232">UI / accessibility / i18n · 4</text>
+      <text x="644" y="176">Security · 6</text>
+      <text x="644" y="204">Data integrity · 4</text>
+      <text x="644" y="232">Performance &amp; resilience · 4</text>
+      <text x="934" y="176">Build / CI-CD / release · 4</text>
+      <text x="934" y="204">Documentation delivery · 3</text>
+      <text x="64" y="426">Debugging · 5</text>
+      <text x="64" y="454">Skill quality · 4</text>
+      <text x="354" y="426">Architecture &amp; maintainability · 4</text>
+      <text x="354" y="454">Integration compatibility · 4</text>
+      <text x="644" y="426">Multi-agent coordination · 4</text>
+    </g>
+    <g fill="#8aa1ad" font-size="11">
+      <text x="64" y="300">F-REQ-01..05</text>
+      <text x="64" y="320">F-REPO-01..05</text>
+      <text x="64" y="340">F-API-01..05</text>
+      <text x="354" y="300">F-IMPL-01..05</text>
+      <text x="354" y="320">F-TEST-01..05</text>
+      <text x="354" y="340">F-UI-01..04</text>
+      <text x="644" y="300">F-SEC-01..06</text>
+      <text x="644" y="320">F-DATA-01..04</text>
+      <text x="644" y="340">F-PERF-01..04</text>
+      <text x="934" y="300">F-CI-01..04</text>
+      <text x="934" y="320">F-DOC-01..03</text>
+      <text x="64" y="546">F-DEBUG-01..05</text>
+      <text x="64" y="566">F-SKILL-01..04</text>
+      <text x="354" y="546">F-ARCH-01..04</text>
+      <text x="354" y="566">F-INT-01..04</text>
+      <text x="644" y="546">F-AGENT-01..04</text>
+    </g>
+  </g>
+</svg>

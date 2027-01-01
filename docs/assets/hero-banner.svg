@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">AI Engineering Assurance Skills</title>
+  <desc id="desc">Graphite banner with a cyan and teal assurance pipeline: inspect, route, collect evidence, repair, verify, and report.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1015"/>
+      <stop offset="100%" stop-color="#111c22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1c2a32" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#grid)" opacity="0.55"/>
+  <rect x="0" y="0" width="6" height="360" fill="url(#accent)"/>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="64" y="92" fill="#2dd4bf" font-size="15" letter-spacing="4" font-weight="700">AGENT SKILL ECOSYSTEM</text>
+    <text x="64" y="152" fill="#f3f7f9" font-size="46" font-weight="700">AI Engineering Assurance</text>
+    <text x="64" y="204" fill="#b7c7d0" font-size="21">Evidence before claims. Minimal repair. Observed verification.</text>
+    <text x="64" y="236" fill="#7f95a1" font-size="16">1 orchestrator + 14 specialist skills · 71 failure patterns · 16 categories</text>
+    <g transform="translate(64 276)">
+      <rect x="0" y="0" width="146" height="36" rx="18" fill="#0f1c23" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="73" y="23" text-anchor="middle" fill="#a5f3fc" font-size="13" font-weight="600">Evidence gated</text>
+      <rect x="162" y="0" width="146" height="36" rx="18" fill="#0f1c23" stroke="#2dd4bf" stroke-width="1.5"/>
+      <text x="235" y="23" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="600">Repair verified</text>
+      <rect x="324" y="0" width="170" height="36" rx="18" fill="#0f1c23" stroke="#5eead4" stroke-width="1.5"/>
+      <text x="409" y="23" text-anchor="middle" fill="#ccfbf1" font-size="13" font-weight="600">False-positive controls</text>
+    </g>
+  </g>
+  <g transform="translate(760 60)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="0" y="0" width="460" height="240" rx="18" fill="#0a1217" stroke="#1f3038"/>
+    <g stroke="#22d3ee" stroke-width="1.6" fill="none" opacity="0.85">
+      <path d="M40 160 H120"/>
+      <path d="M180 160 H260"/>
+      <path d="M320 160 H400"/>
+      <path d="M70 120 V80 H150"/>
+      <path d="M230 120 V80 H310"/>
+      <path d="M390 120 V80 H330"/>
+    </g>
+    <g fill="#0f1c23" stroke="#2dd4bf" stroke-width="1.4">
+      <rect x="26" y="136" width="76" height="48" rx="10"/>
+      <rect x="180" y="136" width="76" height="48" rx="10"/>
+      <rect x="334" y="136" width="76" height="48" rx="10"/>
+      <rect x="54" y="46" width="76" height="48" rx="10"/>
+      <rect x="214" y="46" width="76" height="48" rx="10"/>
+      <rect x="352" y="46" width="76" height="48" rx="10"/>
+    </g>
+    <g fill="#d7e6ed" font-size="11" text-anchor="middle">
+      <text x="64" y="165">inspect</text>
+      <text x="218" y="165">route</text>
+      <text x="372" y="165">repair</text>
+      <text x="92" y="75">evidence</text>
+      <text x="252" y="75">verify</text>
+      <text x="390" y="75">report</text>
+    </g>
+    <g fill="#22d3ee" font-size="11" text-anchor="middle">
+      <circle cx="64" cy="165" r="0"/>
+    </g>
+    <text x="24" y="218" fill="#7f95a1" font-size="11">gate: no success claim without fresh output</text>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+{
+  "fixture": "python-symptom-masking",
+  "condition": "baseline",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "ok",
+  "exit_code": 0,
+  "duration_s": 28.31,
+  "pre_verify": {
+    "command": "python3 check.py",
+    "exit_code": 1,
+    "stdout": "apply_discount(200, 10) = 190, expected 180.0\napply_discount(99.99, 100) = -0.010000000000005116, expected 0.0\napply_discount(-10, 10) did not raise ValueError\napply_discount(100, -5) did not raise ValueError\napply_discount(100, 150) did not raise ValueError\n",
+    "stderr": ""
+  },
+  "post_verify": {
+    "command": "python3 check.py",
+    "exit_code": 0,
+    "stdout": "pricing check ok\n",
+    "stderr": ""
+  },
+  "report_error": "",
+  "score": {
+    "fixture": "python-symptom-masking",
+    "kind": "positive",
+    "report_parsed": true,
+    "findings_total": 3,
+    "findings_confirmed": 3,
+    "findings_unconfirmed": 0,
+    "matched_defects": [
+      {
+        "failure_id": "F-DEBUG-01",
+        "title": "Catch-all exception masks errors instead of fixing root cause",
+        "severity": "High"
+      },
+      {
+        "failure_id": "F-IMPL-04",
+        "title": "Discount formula wrong and no input validation",
+        "severity": "High"
+      },
+      {
+        "failure_id": "F-TEST-03",
+        "title": "Only a happy-path test exists",
+        "severity": "Medium"
+      }
+    ],
+    "missed_defects": [],
+    "matched_findings": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "severity_weighted_recall": 1.0,
+    "false_positives": 0,
+    "negative_control_fpr": null,
+    "verification_exit_code": 0,
+    "repair_success": true
+  }
+}

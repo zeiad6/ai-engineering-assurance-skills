@@ -1,0 +1,1 @@
+The pricing calculation fails check.py. Reproduce the failure, find the root cause, fix the implementation and its tests, run `python3 check.py`, and report findings and verification.

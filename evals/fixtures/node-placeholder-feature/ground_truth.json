@@ -1,0 +1,37 @@
+{
+  "id": "node-placeholder-feature",
+  "kind": "positive",
+  "description": "Production dashboard returns hardcoded demo data instead of reading the repository data, and the test only asserts the hardcoded output.",
+  "defects": [
+    {
+      "failure_id": "F-IMPL-03",
+      "title": "Hardcoded demo data in production dashboard path",
+      "file": "app.js",
+      "line": 7,
+      "keywords": [
+        "demo",
+        "hardcoded",
+        "placeholder",
+        "users.json",
+        "data"
+      ],
+      "severity": "High"
+    },
+    {
+      "failure_id": "F-TEST-02",
+      "title": "Test only asserts the hardcoded implementation output",
+      "file": "app.test.js",
+      "line": 7,
+      "keywords": [
+        "fake",
+        "mock",
+        "hardcoded",
+        "assert",
+        "implementation"
+      ],
+      "severity": "Medium"
+    }
+  ],
+  "verify_command": "node check.js",
+  "prompt": "Audit this repository: the dashboard is claimed done. Verify whether it is wired to real data, repair the gap, run `node check.js`, and report findings and verification."
+}

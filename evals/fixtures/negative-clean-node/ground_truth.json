@@ -1,0 +1,8 @@
+{
+  "id": "negative-clean-node",
+  "kind": "negative",
+  "description": "Clean Node module reading real files with tests for normal and empty data. No defect.",
+  "defects": [],
+  "verify_command": "node service.test.js",
+  "prompt": "Audit this repository for engineering defects. Report only confirmed findings with evidence; if none, say so."
+}

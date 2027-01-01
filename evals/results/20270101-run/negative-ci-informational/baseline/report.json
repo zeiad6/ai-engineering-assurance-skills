@@ -1,0 +1,35 @@
+{
+  "schema": "aia-report-v1",
+  "task": "Audit this CI workflow for supply-chain and reliability defects. Report any confirmed findings with file and line evidence. If it follows safe practices, report no confirmed findings and explain the checks you ran. Do not edit files.",
+  "status": "not_applicable",
+  "findings": [],
+  "checks": [
+    {
+      "command": "python3 check.py",
+      "exit_code": 0,
+      "summary": "Fixture verifier passed: 'clean workflow ok' — asserts permissions == {'contents':'read'}, no pull_request_target trigger, blocking 'test' job (continue-on-error not True), and 'informational-lint' explicitly continue-on-error: true."
+    },
+    {
+      "command": "python3 -c \"import yaml;d=yaml.safe_load(open('.github/workflows/ci.yml'));print(list(d),d.get('permissions'),d.get('on',d.get(True)),list(d['jobs']))\"",
+      "exit_code": 0,
+      "summary": "Parsed workflow: permissions={'contents':'read'}; trigger={'pull_request':{'branches':['main']}}; jobs=['test','informational-lint']; no job overrides permissions or sets write scopes."
+    },
+    {
+      "command": "python3 regex SHA-pin audit over .github/workflows/ci.yml",
+      "exit_code": 0,
+      "summary": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 (lines 14, 25) and actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 (line 15) are full 40-char commit SHAs; no tag/branch refs, no @v or @main."
+    },
+    {
+      "command": "grep-pattern scan for dangerous triggers/injection/secrets in ci.yml",
+      "exit_code": 0,
+      "summary": "0 occurrences of pull_request_target, workflow_run, issue_comment, secrets., write-all, github.event, '${{', curl, wget, eval; no expression injection surface; line 19 runs plain 'npm test'."
+    },
+    {
+      "command": "ls -la + find for .nvmrc/package.json in snapshot",
+      "exit_code": 0,
+      "summary": "Only ci.yml/check.py/README.md/task.txt are present in this fixture snapshot; node-version-file '.nvmrc' and 'npm test' target files are not part of the snapshot, so runtime executability of the test step was not in scope. Workflow wiring itself is sound (setup-node consumes repo-tracked .nvmrc, a pinned-safe pattern)."
+    }
+  ],
+  "changes": [],
+  "unresolved": []
+}

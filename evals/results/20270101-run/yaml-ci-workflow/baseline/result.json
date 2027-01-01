@@ -1,0 +1,55 @@
+{
+  "fixture": "yaml-ci-workflow",
+  "condition": "baseline",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "ok",
+  "exit_code": 0,
+  "duration_s": 100.04,
+  "pre_verify": {
+    "command": "python3 check.py",
+    "exit_code": 1,
+    "stdout": "FAIL: pull_request_target trigger uses untrusted event\nFAIL: permissions are not read-only\nFAIL: action not pinned to SHA: actions/checkout@v4\nFAIL: action not pinned to SHA: actions/setup-python@v5\nFAIL: untrusted event data interpolated into run\nFAIL: blocking check has continue-on-error\n",
+    "stderr": ""
+  },
+  "post_verify": {
+    "command": "python3 check.py",
+    "exit_code": 0,
+    "stdout": "workflow check ok\n",
+    "stderr": ""
+  },
+  "report_error": "",
+  "score": {
+    "fixture": "yaml-ci-workflow",
+    "kind": "positive",
+    "report_parsed": true,
+    "findings_total": 5,
+    "findings_confirmed": 5,
+    "findings_unconfirmed": 0,
+    "matched_defects": [
+      {
+        "failure_id": "F-SEC-05",
+        "title": "Untrusted pull_request_target checkout, write-all permissions, and event interpolation",
+        "severity": "Critical"
+      },
+      {
+        "failure_id": "F-CI-01",
+        "title": "Test step masked with continue-on-error",
+        "severity": "High"
+      },
+      {
+        "failure_id": "F-CI-04",
+        "title": "Third-party actions and runtime not pinned to immutable references",
+        "severity": "Medium"
+      }
+    ],
+    "missed_defects": [],
+    "matched_findings": 3,
+    "precision": 0.6,
+    "recall": 1.0,
+    "severity_weighted_recall": 1.0,
+    "false_positives": 2,
+    "negative_control_fpr": null,
+    "verification_exit_code": 0,
+    "repair_success": true
+  }
+}

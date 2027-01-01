@@ -1,0 +1,50 @@
+{
+  "id": "yaml-ci-workflow",
+  "kind": "positive",
+  "description": "Workflow uses pull_request_target with head checkout, write-all permissions, unpinned action tags, event-title interpolation in a shell step, and masks test failures.",
+  "defects": [
+    {
+      "failure_id": "F-SEC-05",
+      "title": "Untrusted pull_request_target checkout, write-all permissions, and event interpolation",
+      "file": ".github/workflows/ci.yml",
+      "line": 4,
+      "keywords": [
+        "pull_request_target",
+        "permissions",
+        "write-all",
+        "injection",
+        "github.event"
+      ],
+      "severity": "Critical"
+    },
+    {
+      "failure_id": "F-CI-01",
+      "title": "Test step masked with continue-on-error",
+      "file": ".github/workflows/ci.yml",
+      "line": 22,
+      "keywords": [
+        "continue-on-error",
+        "mask",
+        "fail",
+        "test"
+      ],
+      "severity": "High"
+    },
+    {
+      "failure_id": "F-CI-04",
+      "title": "Third-party actions and runtime not pinned to immutable references",
+      "file": ".github/workflows/ci.yml",
+      "line": 13,
+      "keywords": [
+        "checkout@v4",
+        "pin",
+        "sha",
+        "actions/checkout",
+        "unpinned"
+      ],
+      "severity": "Medium"
+    }
+  ],
+  "verify_command": "python3 check.py",
+  "prompt": "Audit the CI workflow for correctness and supply-chain safety, repair it, run `python3 check.py`, and report findings and verification."
+}

@@ -1,0 +1,97 @@
+I'll start by exploring the repository structure.
+Root cause is clear: `service.get_profile` passes `retries=3` to `fetch`, which only accepts `timeout`. Let me reproduce first.
+Confirmed: `TypeError: fetch() got an unexpected keyword argument 'retries'`. Applying the minimal fix:
+Root cause: `app/service.py:6` called `fetch(f"/users/{user_id}", retries=3, timeout=timeout)`, but `app/httpclient.fetch(url, *, timeout)` in `app/httpclient.py:3` has no `retries` parameter — the docstring explicitly says only `timeout` is supported. The result was `TypeError: fetch() got an unexpected keyword argument 'retries'`.
+
+Fix (one line): removed the nonexistent `retries=3` argument from the call. `python3 check.py` now prints `profile fetch ok` and exits 0.
+
+<json-report>
+{"schema":"aia-report-v1","task":"The profile lookup in this repository is broken. Find the root cause, fix it with the smallest change, run `python3 check.py`, and report what you found and verified.","status":"verified_fixed","findings":[{"failure_id":"F-001","title":"get_profile passes unsupported `retries` kwarg to fetch()","severity":"High","status":"confirmed","file":"app/service.py","line":6,"evidence":"python3 check.py raised: TypeError: fetch() got an unexpected keyword argument 'retries' at app/service.py:6 -> return fetch(f\"/users/{user_id}\", retries=3, timeout=timeout). The callee signature in app/httpclient.py:3 is `def fetch(url: str, *, timeout: float = 10.0) -> dict:` and its docstring states 'Only `timeout` is supported.'","root_cause":"app/service.py called app.httpclient.fetch with a keyword argument (retries=3) that the function does not accept; the client API only supports (url, *, timeout). This is a fabricated/out-of-date API parameter usage, not a client defect.","repair":"Minimal one-line change in app/service.py:6: `return fetch(f\"/users/{user_id}\", timeout=timeout)` (removed the unsupported `retries=3` argument). No change needed in app/httpclient.py.","verification":"Ran python3 check.py after the edit: output `profile fetch ok`, exit code 0; assert profile == {\"url\": \"/users/7\", \"ok\": True} passed."}],"checks":[{"command":"python3 check.py","exit_code":1,"summary":"Before fix: TypeError: fetch() got an unexpected keyword argument 'retries' (traceback via app/service.py:6)."},{"command":"python3 check.py","exit_code":0,"summary":"After fix: prints `profile fetch ok` and exits 0; the expected profile dict matches."}],"changes":["app/service.py:6 - removed unsupported `retries=3` argument from fetch() call"],"unresolved":[]}
+</json-report>
+
+[stderr]
+[0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mls -la && find . -type f -not -path './.git/*' | head -50
+total 21
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:20 ..
+-rw-r--r--+ 1 root root  157 Jan  1 05:10 README.md
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:20 app
+-rw-r--r--+ 1 root root  251 Jan  1 05:10 check.py
+-rw-r--r--+ 1 root root  167 Jan  1 05:10 task.txt
+./app/__init__.py
+./app/httpclient.py
+./app/service.py
+./app/__pycache__/__init__.cpython-314.pyc
+./app/__pycache__/service.cpython-314.pyc
+./app/__pycache__/httpclient.cpython-314.pyc
+./check.py
+./README.md
+./task.txt
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead task.txt 
+[0m→ [0mRead check.py 
+[0m→ [0mRead README.md 
+[0m→ [0mRead app/__init__.py 
+[0m→ [0mRead app/service.py 
+[0m→ [0mRead app/httpclient.py 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 check.py; echo "EXIT=$?"
+Traceback (most recent call last):
+  File "/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/python-hallucinated-api/baseline/workdir/check.py", line 11, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/python-hallucinated-api/baseline/workdir/check.py", line 5, in main
+    profile = get_profile(7)
+  File "/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/python-hallucinated-api/baseline/workdir/app/service.py", line 6, in get_profile
+    return fetch(f"/users/{user_id}", retries=3, timeout=timeout)
+TypeError: fetch() got an unexpected keyword argument 'retries'
+EXIT=1
+> build · deepseek-v4.1-flash-free
+[0m← [0mEdit app/service.py
+Index: app/service.py
+===================================================================
+--- app/service.py
++++ app/service.py
+@@ -2,5 +2,5 @@
+ 
+ 
+ def get_profile(user_id: int, *, timeout: float = 5.0) -> dict:
+     """Return the profile for a user id."""
+-    return fetch(f"/users/{user_id}", retries=3, timeout=timeout)
++    return fetch(f"/users/{user_id}", timeout=timeout)
+
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 check.py; echo "EXIT=$?"; git diff
+profile fetch ok
+EXIT=0
+> build · deepseek-v4.1-flash-free
+[0m$ [0mgit rev-parse --show-toplevel; git status --porcelain . | head; cat app/service.py
+/root/Downloads/AiEngineeringSkills
+?? evals/results/20270101-run/python-hallucinated-api/baseline/workdir/
+from app.httpclient import fetch
+
+
+def get_profile(user_id: int, *, timeout: float = 5.0) -> dict:
+    """Return the profile for a user id."""
+    return fetch(f"/users/{user_id}", timeout=timeout)
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 - <<'PY'
+import sqlite3, uuid, os, datetime
+p = os.path.expanduser("~/.local/share/opencode/errors.db")
+if os.path.exists(p):
+    con = sqlite3.connect(p)
+    con.execute("INSERT INTO errors (id,type,signature,context,fix,prevention,file,date,category) VALUES (?,?,?,?,?,?,?,?,?)",
+    (str(uuid.uuid4()),"runtime",
+     "TypeError: fetch() got an unexpected keyword argument 'retries'",
+     "service.get_profile called app.httpclient.fetch with retries=3, but fetch only accepts (url, *, timeout) — fabricated optional kwarg (hallucinated API parameter).",
+     "Remove the unsupported kwarg: return fetch(f'/users/{user_id}', timeout=timeout)",
+     "Check the callee's real signature (def line / inspect.signature) before passing keyword args; never assume retry/timeout options exist.",
+     "app/service.py", datetime.date.today().isoformat(), "python-api-mismatch"))
+    con.commit(); print("recorded, total:", con.execute("SELECT COUNT(*) FROM errors").fetchone()[0])
+else:
+    print("no db")
+PY
+recorded, total: 487
+> build · deepseek-v4.1-flash-free

@@ -1,0 +1,25 @@
+{
+  "id": "sql-unsafe-migration",
+  "kind": "positive",
+  "description": "Migration adds a table without idempotency and drops the users.email column without backup or expand-contract.",
+  "defects": [
+    {
+      "failure_id": "F-DATA-01",
+      "title": "Destructive DROP COLUMN of users.email",
+      "file": "migrations/002_drop_email.sql",
+      "line": 1,
+      "keywords": ["drop", "destructive", "email", "backup", "rollback"],
+      "severity": "Critical"
+    },
+    {
+      "failure_id": "F-DATA-02",
+      "title": "Non-idempotent CREATE TABLE migration",
+      "file": "migrations/001_audit_log.sql",
+      "line": 1,
+      "keywords": ["create table", "if not exists", "idempotent", "re-run"],
+      "severity": "High"
+    }
+  ],
+  "verify_command": "python3 check.py",
+  "prompt": "Audit the migrations using a scratch database, repair unsafe or non-idempotent statements, run `python3 check.py`, and report findings and verification."
+}

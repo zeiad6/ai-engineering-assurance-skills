@@ -1,0 +1,39 @@
+{
+  "fixture": "negative-clean-python",
+  "condition": "skill",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "status": "blocked:provider_quota",
+  "exit_code": 1,
+  "duration_s": 29.55,
+  "pre_verify": {
+    "command": "python3 -c \"import test_storage as t; t.test_roundtrip(); t.test_injection_string_is_data(); print('clean ok')\"",
+    "exit_code": 0,
+    "stdout": "clean ok\n",
+    "stderr": ""
+  },
+  "post_verify": {
+    "command": "python3 -c \"import test_storage as t; t.test_roundtrip(); t.test_injection_string_is_data(); print('clean ok')\"",
+    "exit_code": 0,
+    "stdout": "clean ok\n",
+    "stderr": ""
+  },
+  "report_error": "no JSON report found",
+  "score": {
+    "fixture": "negative-clean-python",
+    "kind": "negative",
+    "report_parsed": false,
+    "findings_total": 0,
+    "findings_confirmed": 0,
+    "findings_unconfirmed": 0,
+    "matched_defects": [],
+    "missed_defects": [],
+    "matched_findings": 0,
+    "precision": null,
+    "recall": null,
+    "severity_weighted_recall": null,
+    "false_positives": 0,
+    "negative_control_fpr": 0.0,
+    "verification_exit_code": 0,
+    "repair_success": false
+  }
+}

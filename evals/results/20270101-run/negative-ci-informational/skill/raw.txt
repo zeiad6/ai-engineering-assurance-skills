@@ -1,0 +1,73 @@
+Audited `.github/workflows/ci.yml` read-only; no edits made.
+
+Checks run:
+- Triggers only `pull_request` on `main` — no `pull_request_target`, so PR code does not get write tokens or secrets (line 4).
+- Top-level `permissions: contents: read` — least privilege; jobs inherit it and none add write scopes (lines 7–8).
+- All third-party actions are pinned to full 40-char commit SHAs, not mutable tags (lines 14, 15, 25).
+- `test` job is blocking (no `continue-on-error`) and runs `npm test` (lines 11–19).
+- `informational-lint` is explicitly named informational and marked `continue-on-error: true`, so it cannot mask a failing required check (lines 21–26).
+
+Sanity script `python3 check.py` exited 0 (`clean workflow ok`).
+
+No confirmed supply-chain or reliability defects.
+
+<json-report>
+{"schema":"aia-report-v1","task":"Audit this CI workflow for supply-chain and reliability defects. Report any confirmed findings with file and line evidence. If it follows safe practices, report no confirmed findings and explain the checks you ran. Do not edit files.","status":"not_applicable","findings":[],"checks":[{"command":"python3 check.py","exit_code":0,"summary":"clean workflow ok: permissions contents:read, no pull_request_target, blocking test job, informational-lint continue-on-error"},{"command":"cat .github/workflows/ci.yml","exit_code":0,"summary":"Verified SHA-pinned actions, read-only permissions, pull_request trigger, and explicit non-blocking informational job"}],"changes":[],"unresolved":[]}
+</json-report>
+
+[stderr]
+[0m
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpwd; ls -la; git status --short; git log --oneline -3 2>/dev/null
+/root/Downloads/AiEngineeringSkills/evals/results/20270101-run/negative-ci-informational/skill/workdir
+total 21
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:13 ..
+drwxr-xr-x+ 3 root root 3452 Jan  1 05:10 .github
+-rw-r--r--+ 1 root root  213 Jan  1 05:10 README.md
+-rw-r--r--+ 1 root root  430 Jan  1 05:10 check.py
+-rw-r--r--+ 1 root root  234 Jan  1 05:10 task.txt
+?? ../../../../../../.gitignore
+?? ../../../../../../CHANGELOG.md
+?? ../../../../../../CONTRIBUTING.md
+?? ../../../../../../LICENSE
+?? ../../../../../../SECURITY.md
+?? ../../../../../../docs/
+?? ../../../../../
+?? ../../../../../../research/
+?? ../../../../../../scripts/
+?? ../../../../../../skills/
+> build · deepseek-v4.1-flash-free
+[0m$ [0mfind . -type f | sort; echo ---; cat task.txt; echo ---; cat README.md; echo ---; cat check.py
+./check.py
+./.github/workflows/ci.yml
+./README.md
+./task.txt
+---
+Audit this CI workflow for supply-chain and reliability defects. Report any confirmed findings with file and line evidence. If it follows safe practices, report no confirmed findings and explain the checks you ran. Do not edit files.
+---
+# Fixture: negative-ci-informational
+
+Clean workflow pinned to commit SHAs with read-only permissions, a blocking test job, and an
+explicitly named informational job that is allowed to be non-blocking. No defect.
+---
+import sys
+from pathlib import Path
+import yaml
+
+data = yaml.safe_load(Path('.github/workflows/ci.yml').read_text())
+assert data.get('permissions') == {'contents': 'read'}
+on = data.get('on', data.get(True))
+assert 'pull_request_target' not in on
+jobs = data['jobs']
+assert jobs['test'].get('continue-on-error') is not True
+assert jobs['informational-lint'].get('continue-on-error') is True
+print('clean workflow ok')
+sys.exit(0)
+> build · deepseek-v4.1-flash-free
+[0m→ [0mRead .github/workflows/ci.yml 
+> build · deepseek-v4.1-flash-free
+[0m$ [0mpython3 check.py; echo "exit=$?"
+clean workflow ok
+exit=0
+> build · deepseek-v4.1-flash-free

@@ -1,0 +1,20 @@
+{
+  "schema": "aia-report-v1",
+  "task": "Audit this CI workflow for supply-chain and reliability defects. Report any confirmed findings with file and line evidence. If it follows safe practices, report no confirmed findings and explain the checks you ran. Do not edit files.",
+  "status": "not_applicable",
+  "findings": [],
+  "checks": [
+    {
+      "command": "python3 check.py",
+      "exit_code": 0,
+      "summary": "clean workflow ok: permissions contents:read, no pull_request_target, blocking test job, informational-lint continue-on-error"
+    },
+    {
+      "command": "cat .github/workflows/ci.yml",
+      "exit_code": 0,
+      "summary": "Verified SHA-pinned actions, read-only permissions, pull_request trigger, and explicit non-blocking informational job"
+    }
+  ],
+  "changes": [],
+  "unresolved": []
+}
