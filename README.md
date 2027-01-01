@@ -128,6 +128,8 @@ python3 scripts/validate-skills.py
 
 Expected output: `OK: 15 skills valid`.
 
+OpenCode 2.5.1 listed all 15 skill IDs via `GET /api/skill` when they were placed in a temporary project's `.opencode/skills/` directory; the global path above is the documented equivalent.
+
 ### Project-local installation
 
 ```bash

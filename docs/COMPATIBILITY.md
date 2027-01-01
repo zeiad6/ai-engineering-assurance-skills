@@ -10,7 +10,7 @@ disclosure (short frontmatter loaded first, body loaded on demand).
 | Environment | Status | Evidence |
 | --- | --- | --- |
 | Agent Skills structural rules | Validated | `scripts/validate-skills.py` passes for all 15 skills; the same rules are described in the [specification](https://agentskills.io/specification). |
-| OpenCode 2.5.1 | Used for evaluation | Evaluation harness ran `opencode run --model ...` with skill text injected; see `evals/`. |
+| OpenCode 2.5.1 | Evaluated; discovery checked | Evaluation harness ran `opencode run --model ...` with skill text injected (`evals/`); `/api/skill` listed all 15 IDs when the skills were copied into a project-local `.opencode/skills/` directory. |
 | Claude Code | Not tested in this repository | Compatible skills-directory layout expected by the spec; no runtime test was run here. |
 | Codex CLI | Not tested in this repository | No runtime test was run here. |
 | Cursor | Not tested in this repository | No runtime test was run here. |
@@ -30,11 +30,13 @@ mkdir -p ~/.config/opencode/skills
 cp -R skills/* ~/.config/opencode/skills/
 ```
 
-OpenCode discovers `SKILL.md` files under its skills directory. The NotebookLM skill installed
-by `nlm skill install opencode` also lands in `~/.config/opencode/skills/<name>/`, which is the
-path convention used here. The recorded evaluation invoked `opencode run` with the skill text
-injected into the prompt, so this path documents the layout convention rather than a client
-auto-discovery test.
+OpenCode discovers `SKILL.md` files under its skills directory (the docs list
+`~/.config/opencode/skills` and project `.opencode/skills`). The NotebookLM skill installed by
+`nlm skill install opencode` lands in `~/.config/opencode/skills/<name>/`. A copy of all 15
+skills in a temporary project's `.opencode/skills/` directory was listed by OpenCode 2.5.1
+`GET /api/skill` with matching IDs and `skill://` paths. The recorded evaluation invoked
+`opencode run` with skill text injected into the prompt, so the evaluation scores skill content,
+not client auto-discovery.
 
 ## Installing in other Agent Skills clients
 

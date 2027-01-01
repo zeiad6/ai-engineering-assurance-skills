@@ -62,6 +62,19 @@ Observed locally on 2027-01-01 before the initial publish (Python 3.14.4, Node v
 | `python3 -m compileall -q scripts evals/scripts` | exit 0 |
 | `npx --yes markdownlint-cli2@0.25.0 "**/*.md"` | `Summary: 0 issues in 0 files` |
 | `gitleaks detect --no-git --source . --redact` | `no leaks found` |
+| OpenCode 2.5.1 `GET /api/skill` on a temp project with all 15 skills under `.opencode/skills/` | all 15 IDs listed; 0 missing |
+| GitHub Markdown API `POST /markdown` on `README.md` (gfm) | 1 h1, 15 h2, 9 h3, 7 tables, 9 code blocks, 1 Mermaid block rendered |
 
-The repository's own GitHub Actions results are visible in the Actions tab after pushing; they are
-not claimed in this file until observed.
+Observed GitHub Actions results after pushing:
+
+| Run | Workflow | Commit | Result |
+| --- | --- | --- | --- |
+| 53095920171 | Validate skills and documentation | `88e79d3` | success |
+| 53095920159 | Evaluation harness checks | `88e79d3` | success |
+| 53095920147 | Security | `88e79d3` | success |
+| 53120593204 | Validate skills and documentation | `b5df0a1` | success |
+| 53120593076 | Evaluation harness checks | `b5df0a1` | success |
+| 53120593095 | Security | `b5df0a1` | success |
+
+The workflow runs carry non-failing annotations that Node.js 20 actions are forced to run on
+Node.js 24; no step failed.
