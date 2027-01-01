@@ -8,7 +8,7 @@ description: >-
   slowness/leaks/timeouts; or when reviewing reliability-sensitive generated code.
 license: MIT
 metadata:
-  author: "Zeidex (zeiad6)"
+  author: "Zeidex"
   version: "1.0.0"
   category: performance-resilience
 ---

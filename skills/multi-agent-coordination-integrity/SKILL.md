@@ -8,7 +8,7 @@ description: >-
   or environment.
 license: MIT
 metadata:
-  author: "Zeidex (zeiad6)"
+  author: "Zeidex"
   version: "1.0.0"
   category: multi-agent
 ---

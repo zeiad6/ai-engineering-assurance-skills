@@ -294,7 +294,7 @@ Setup for a machine with a browser, the alternative-server probe, and the securi
 
 ## Security and licensing
 
-- **Copyright and license:** © 2027 Zeidex (`zeiad6`). Original project content is licensed under [MIT](LICENSE); see [`NOTICE`](NOTICE) for copyright scope and third-party attribution.
+- **Copyright and license:** © 2027 Zeidex. Original project content is licensed under [MIT](LICENSE); see [`NOTICE`](NOTICE) for copyright scope and third-party attribution.
 - **Security policy:** [`SECURITY.md`](SECURITY.md) and the detailed model in [`docs/SECURITY.md`](docs/SECURITY.md). Report vulnerabilities via GitHub Security Advisories.
 - **Fixtures are synthetic and intentionally flawed.** Do not deploy fixture code. Clean controls exist to test false-positive behaviour.
 - **Skills require human approval** for modifying uncommitted user changes, adding dependencies, breaking contracts or schemas, destructive data operations, pushing/uploading artifacts, using live credentials, and production side effects.

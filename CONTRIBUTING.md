@@ -47,7 +47,7 @@ When editing a skill's behaviour:
 
 ## Copyright and licensing of contributions
 
-- The project is © 2027 Zeidex (`zeiad6`) and licensed under MIT; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- The project is © 2027 Zeidex and licensed under MIT; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 - By submitting a contribution you confirm that you wrote it or otherwise have the right to
   submit it, and you license it under the MIT License.
 - You retain copyright in your own contributions. You grant the project owner a perpetual,

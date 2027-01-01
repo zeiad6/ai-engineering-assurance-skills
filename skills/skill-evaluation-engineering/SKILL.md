@@ -8,7 +8,7 @@ description: >-
   application code changes.
 license: MIT
 metadata:
-  author: "Zeidex (zeiad6)"
+  author: "Zeidex"
   version: "1.0.0"
   category: skill-quality
 ---

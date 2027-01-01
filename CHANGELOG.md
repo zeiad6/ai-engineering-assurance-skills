@@ -8,7 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- Set the copyright holder in `LICENSE` and new `NOTICE` to Zeidex (`zeiad6`), added author
+- Set the copyright holder in `LICENSE` and new `NOTICE` to Zeidex, added author
   metadata to all 15 skills, added `.github/CODEOWNERS`, and documented contribution licensing
   and DCO sign-off in `CONTRIBUTING.md`.
 

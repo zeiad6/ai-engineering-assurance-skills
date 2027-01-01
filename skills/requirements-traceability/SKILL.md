@@ -8,7 +8,7 @@ description: >-
   completion claims must match the implementation.
 license: MIT
 metadata:
-  author: "Zeidex (zeiad6)"
+  author: "Zeidex"
   version: "1.0.0"
   category: requirements
 ---

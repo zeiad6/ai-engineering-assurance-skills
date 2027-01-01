@@ -9,7 +9,7 @@ description: >-
   prerequisites might be missing.
 license: MIT
 metadata:
-  author: "Zeidex (zeiad6)"
+  author: "Zeidex"
   version: "1.0.0"
   category: implementation-completeness
 ---
