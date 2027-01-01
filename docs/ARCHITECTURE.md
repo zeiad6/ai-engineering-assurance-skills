@@ -44,7 +44,7 @@ flowchart TB
         S14["skill-evaluation-engineering"]
     end
     subgraph Eval["Evaluation harness"]
-        F["8 fixtures<br/>5 seeded defects · 3 clean controls"]
+        F["8 fixtures<br/>5 seeded-defect fixtures · 3 clean controls"]
         SC["score.py<br/>fixed metrics"]
         RUN["run_eval.py<br/>baseline vs skill"]
         RES["evals/results + reports"]
