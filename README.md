@@ -71,12 +71,12 @@ flowchart TB
     gate -- "yes" --> report["Honest report<br/>verified_fixed · confirmed_not_fixed<br/>inconclusive · blocked"]
     gate -- "no, downgrade" --> report
     research["Source registry · source ledger<br/>courses · skill comparison"] --> tax
-    fixtures["8 fixtures<br/>5 seeded defects · 3 clean controls"] --> evals["Fixed scorer<br/>recall · precision · FP · repair"]
+    fixtures["8 fixtures<br/>5 seeded-defect fixtures · 3 clean controls"] --> evals["Fixed scorer<br/>recall · precision · FP · repair"]
     specialists --> evals
     evals --> results["Recorded results"]
 ```
 
-The orchestrator owns routing and the completion gate; specialists own domain procedures. The taxonomy, routing matrix, and report schema are separate reference files loaded only when needed ([`references/routing-matrix.md`](skills/ai-engineering-assurance/references/routing-matrix.md), [`references/report-contract.md`](skills/ai-engineering-assurance/references/report-contract.md)). For the full design see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); the failure landscape is mapped in [`docs/assets/taxonomy-map.svg`](docs/assets/taxonomy-map.svg) and the report gate in [`docs/assets/evidence-gate.svg`](docs/assets/evidence-gate.svg).
+The orchestrator owns routing and the completion gate; specialists own domain procedures. The orchestrator loads the routing matrix and report schema only when needed ([`references/routing-matrix.md`](skills/ai-engineering-assurance/references/routing-matrix.md), [`references/report-contract.md`](skills/ai-engineering-assurance/references/report-contract.md)); the taxonomy lives in [`research/failure-taxonomy.yaml`](research/failure-taxonomy.yaml). For the full design see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); the failure landscape is mapped in [`docs/assets/taxonomy-map.svg`](docs/assets/taxonomy-map.svg) and the report gate in [`docs/assets/evidence-gate.svg`](docs/assets/evidence-gate.svg).
 
 ## Skill catalog
 
@@ -113,7 +113,7 @@ These are plain Agent Skills folders: no runtime dependency to use them, and Pyt
 
 **Prerequisites:** Git. Python 3 with PyYAML for the validator scripts.
 
-### Verified path — OpenCode
+### OpenCode
 
 ```bash
 git clone https://github.com/zeiad6/ai-engineering-assurance-skills.git
@@ -139,7 +139,7 @@ Use your client's documented project skills directory. Keep directory names unch
 
 ### Other Agent Skills clients
 
-Claude Code, Codex CLI, Cursor, GitHub Copilot, and Gemini CLI are expected to consume standard `SKILL.md` folders, but this repository has **not** executed an activation test in those clients. Installation layout and tool alternatives are documented in [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) and [`docs/INSTALLATION.md`](docs/INSTALLATION.md). The skills contain no model names, vendor-specific syntax, or proprietary prompt constructs.
+Claude Code, Codex CLI, Cursor, GitHub Copilot, and Gemini CLI are expected to consume standard `SKILL.md` folders, but this repository has **not** executed an activation test in those clients. Installation layout and tool alternatives are documented in [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) and [`docs/INSTALLATION.md`](docs/INSTALLATION.md). The skills use standard Agent Skills frontmatter and portable procedures; they reference common repository instruction files (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`) only to locate project conventions, and do not rely on vendor-specific prompt syntax.
 
 ### Updating and uninstalling
 

@@ -17,12 +17,13 @@ disclosure (short frontmatter loaded first, body loaded on demand).
 | GitHub Copilot coding agent | Not tested in this repository | No runtime test was run here. |
 | Gemini CLI | Not tested in this repository | No runtime test was run here. |
 
-"Do not tested" means no configuration or activation check was executed in this environment.
-The skills contain no vendor-specific syntax, model names, or tool names; procedures name
-generic commands and offer alternatives where a tool may be unavailable. That makes them
-portable by construction, not proven by test in every client.
+"Not tested" means no configuration or activation check was executed in this environment.
+The skills use standard Agent Skills frontmatter and portable procedures; they reference common
+repository instruction files (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`,
+`.cursorrules`) only to locate project conventions, and they do not rely on vendor-specific
+prompt syntax. That makes them portable by construction, not proven by test in every client.
 
-## Installing in OpenCode (tested)
+## Installing in OpenCode
 
 ```bash
 mkdir -p ~/.config/opencode/skills
@@ -31,7 +32,9 @@ cp -R skills/* ~/.config/opencode/skills/
 
 OpenCode discovers `SKILL.md` files under its skills directory. The NotebookLM skill installed
 by `nlm skill install opencode` also lands in `~/.config/opencode/skills/<name>/`, which is the
-path convention used here.
+path convention used here. The recorded evaluation invoked `opencode run` with the skill text
+injected into the prompt, so this path documents the layout convention rather than a client
+auto-discovery test.
 
 ## Installing in other Agent Skills clients
 

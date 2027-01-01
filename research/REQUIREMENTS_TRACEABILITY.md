@@ -17,7 +17,7 @@ some validation blocked), `blocked` (cannot complete in this environment).
 | R-10 | NotebookLM MCP-CLI integration | `docs/NOTEBOOKLM.md`, `~/.config/opencode/opencode.jsonc` entry | CLI installed, MCP entry merged; auth blocked | partial — documented blocker |
 | R-11 | Documentation set | `README.md`, `docs/*.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE` | `scripts/validate-links.py`; manual read | met |
 | R-12 | Premium README with original SVG assets and Mermaid | `README.md`, `docs/assets/*.svg` | SVG XML parse; Mermaid block present; code review | met |
-| R-13 | CI workflows | `.github/workflows/*.yml` | YAML parse locally; no CI run until push | met locally; push/CI observe at end |
+| R-13 | CI workflows | `.github/workflows/*.yml` | Local `audit-workflows.py` + GitHub Actions runs 53095920171 (validate), 53095920159 (evals), 53095920147 (security) all success on `88e79d3` | met |
 | R-14 | Dedicated repo publish | `ai-engineering-assurance-skills` under account `zeiad6` | `gh api` verification after push | met |
 | R-15 | Honest final report sections A–G | Final response | Self-check against this table | met |
 | R-16 | No invented stats | All docs/skills | Audit: only citation-backed numbers; source registry | met |
